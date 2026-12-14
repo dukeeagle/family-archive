@@ -3,7 +3,7 @@
 Build the tree as soon as the user gives a name. A nickname is enough. Use Bun.
 
 1. Read `archive/family.json` if present. Update people by stable ID. Never seed a real tree with the fictional `example/`, README names, screenshots or sample searches.
-2. Run `bun install --frozen-lockfile` if needed. For a new tree, pipe JSON to `bun run begin` using a quoted heredoc, or write the [archive JSON](docs/data.md) directly. Each parent can be a name or an object with `name`, `life` and `place`. Preserve “born around 1964” in `life`. “From Taipei” goes in `place`. It does not establish a birth or residence event.
+2. Run `bun install --frozen-lockfile` if needed. For a new tree, pipe JSON to `bun run begin` using a quoted heredoc, or write the [archive JSON](docs/data.md) directly. Each parent can be a name or an object with `name`, `life` and `place`. Preserve “born around 1964” in `life`. “From Québec City” goes in `place`. It does not establish a birth or residence event.
 3. Add [relatives](prompts/relatives.md) the user names, including cousins. Cite their account. Never infer a surname, marriage or missing parent. Keep conflicting dates and [namesakes](prompts/identity.md) separate.
 4. Run `bun run start` or update an existing editor with `bun run build`. Restart a blank editor after creating the first file. Verify the changed profiles and share the local URL.
 

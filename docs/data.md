@@ -1,14 +1,14 @@
 # Editing the archive
 
-Run `bun run begin` for interactive setup or pipe JSON on standard input. This fictional example shows both parent formats.
+Run `bun run begin` for interactive setup or pipe JSON on standard input. For each parent, use a name alone or include dates and a place as in this fictional example.
 
 ```sh
 bun run begin <<'JSON'
 {
   "name": "John Smith",
   "parents": [
-    {"name": "Jo Chen", "life": "Born around 1964", "place": "Taipei"},
-    "Alex Smith"
+    {"name": "Louise Tremblay", "life": "Born around 1964", "place": "Québec City"},
+    {"name": "Alex Smith", "life": "Born around 1961", "place": "Duluth, Minnesota"}
   ]
 }
 JSON

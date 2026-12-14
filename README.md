@@ -2,7 +2,7 @@
 
 Clone this repo and open it in Claude Code or Codex. Use your own names, places and approximate dates.
 
-> My name is John Smith. My mom, Jo Chen, is from Taipei and was born around 1964. My dad, Alex Smith, was born around 1961. He’s from Duluth, Minnesota.
+> My name is John Smith. My mom, Louise Tremblay, is French Canadian. She’s from Québec City and was born around 1964. My dad, Alex Smith, is from Duluth, Minnesota, and was born around 1961.
 >
 > Add my cousins Nina and Sam too. Their dad Ben is my mom’s brother. Show me the tree.
 
