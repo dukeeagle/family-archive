@@ -2,27 +2,28 @@ import fs from 'node:fs'
 import { comparisonRoutes, kinDegree } from '../src/relationships.js'
 import { readModel } from './build.mjs'
 
-// Only the opt-in loopback server reads these. Do not include them in the
-// model sent to the static build, the search index or the GEDCOM exporter.
-export function readComparisons(demo) {
+// The local server loads every case. Sealing requires an explicit selection
+// from the same directory and never reads unlisted cases.
+export function readComparisons(demo, selected) {
   const dir = demo ? 'example/friends' : 'private/friends'
-  if (!fs.existsSync(dir)) return []
+  if (!fs.existsSync(dir) && !selected?.length) return []
   if (fs.lstatSync(dir).isSymbolicLink())
     throw Error('Use a regular comparison directory.')
-  return fs
+  const files = fs
     .readdirSync(dir, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
-    .map((entry) => {
-      try {
-        return JSON.parse(fs.readFileSync(dir + '/' + entry.name, 'utf8'))
-      } catch {
-        throw Error('Invalid JSON in ' + entry.name)
-      }
-    })
+    .map((entry) => entry.name)
+  return (selected ?? files).map((name) => {
+    if (!files.includes(name)) throw Error('Choose a JSON file in ' + dir)
+    try {
+      return JSON.parse(fs.readFileSync(dir + '/' + name, 'utf8'))
+    } catch {
+      throw Error('Invalid JSON in ' + name)
+    }
+  })
 }
 
-if (import.meta.main) {
-  const demo = process.argv.includes('--demo')
+export function checkComparisons(demo, reports) {
   const input = demo ? 'example' : 'archive'
   const { directoryIndex, rootId } = readModel(
     JSON.parse(fs.readFileSync(input + '/family.json', 'utf8')),
@@ -31,13 +32,17 @@ if (import.meta.main) {
   const people = Object.fromEntries(
     Object.entries(directoryIndex).filter(([, p]) => p.status !== 'Tree lead'),
   )
+  return reports.map((report) => comparisonRoutes(report, rootId, people))
+}
+
+if (import.meta.main) {
+  const demo = process.argv.includes('--demo')
   const reports = readComparisons(demo)
   if (!reports.length) console.log('No saved comparisons.')
-  for (const report of reports) {
-    const routes = comparisonRoutes(report, rootId, people)
+  for (const [i, routes] of checkComparisons(demo, reports).entries()) {
     const count = new Set(routes.flatMap((r) => r.added)).size
     console.log(
-      report.name,
+      reports[i].name,
       '·',
       count,
       count === 1 ? 'new profile' : 'new profiles',

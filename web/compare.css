@@ -404,12 +404,13 @@
   border-bottom: 1px solid var(--line);
   margin: 6px 0 12px;
 }
-.friend-list a {
+.friend-list :is(a, button) {
   color: var(--stone);
   padding: 6px 0;
   overflow-wrap: anywhere;
 }
-.friend-list [aria-current] {
+.friend-list [aria-current],
+.friend-list [aria-pressed='true'] {
   font-weight: bold;
   color: var(--accent);
   border-bottom: 2px solid;

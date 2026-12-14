@@ -424,6 +424,10 @@ function render() {
   }
   if (page === 'tree' && id?.split('/')[0] === 'cousins') view = 'cousins'
   else if (view === 'cousins') view = 'pedigree'
+  if (page === 'friends' && id === 'family') {
+    leavePage = mountFamily(null, true)
+    return
+  }
   if (page === 'friends') return mountFriendsPage(id)
   if (page === 'person') {
     mountPerson(id)

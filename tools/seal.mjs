@@ -1,11 +1,18 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { createCipheriv, randomBytes } from 'node:crypto'
+import { checkComparisons, readComparisons } from './friends.mjs'
 
-const { files = [], homes = [] } = JSON.parse(
-  fs.readFileSync('private/files.json', 'utf8'),
-)
+const {
+  files = [],
+  homes = [],
+  comparisons = [],
+} = JSON.parse(fs.readFileSync('private/files.json', 'utf8'))
 if (!fs.existsSync('dist/data.js')) throw Error('Run bun run build first.')
+if (!Array.isArray(comparisons))
+  throw Error('List comparison filenames in an array.')
+const charts = comparisons.length ? readComparisons(false, comparisons) : []
+if (charts.length) checkComparisons(false, charts)
 const link = 'private/family-link.txt'
 const prefix =
   new URL(process.env.SITE_ORIGIN || 'http://127.0.0.1:49372').origin +
@@ -72,16 +79,30 @@ try {
       JSON.stringify({
         homes,
         files: entries,
+        charts,
         portraits: [...portraits.values()],
       }),
     ),
   )
   fs.rmSync('dist/sealed', { recursive: true, force: true })
   fs.renameSync(stage, 'dist/sealed')
+  // Expose only the availability of the unlock action. Names and counts
+  // stay in the encrypted index, even on repeated seals without a rebuild.
+  const page = 'dist/index.html'
+  const html = fs.readFileSync(page, 'utf8')
+  fs.writeFileSync(
+    page,
+    html.replace(
+      /<body(?: data-family-charts)?>/,
+      charts.length ? '<body data-family-charts>' : '<body>',
+    ),
+  )
   console.log(
     'Sealed',
     files.length,
-    'files. Keep private/family-link.txt secret. Use bun run preview without rebuilding.',
+    'files and',
+    charts.length,
+    'comparisons. Keep private/family-link.txt secret. Use bun run preview without rebuilding.',
   )
 } finally {
   fs.rmSync(stage, { recursive: true, force: true })

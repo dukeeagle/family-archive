@@ -441,9 +441,12 @@ function mountFriendsPage(id) {
   const files = reports()
   const profile = id?.startsWith('line/') && bySlug.get(id.slice(5))
   const selected = id === 'new' || profile ? null : files[Number(id || 1) - 1]
+  const unlock = document.body.hasAttribute('data-family-charts')
+    ? '<a class="action" href="#friends/family">Unlock family charts</a>'
+    : ''
   main.innerHTML = `<section class="wrap subpage friends-page">
     <div class="sectiontitle"><h1>Connection to friends</h1>
-    ${id === 'new' || (!selected && !profile) ? '' : '<a class="action" href="#friends/new">Compare a friend</a>'}</div>
+    ${id === 'new' || (!selected && !profile) ? unlock : '<a class="action" href="#friends/new">Compare a friend</a>'}</div>
     ${files.length ? '<nav class="friend-list" aria-label="Saved comparisons">' + files.map((r, i) => '<a href="#friends/' + (i + 1) + '" ' + (r === selected ? 'aria-current="page"' : '') + '>' + esc(r?.name || 'Check comparison ' + (i + 1)) + '</a>').join('') + '</nav>' : ''}
     ${selected || profile ? '<div id="report"></div>' : friendPage()}
     ${location.hostname === '127.0.0.1' ? '<div class="open-report"><label class="uline" for="import-friend">Open a comparison file</label><input type="file" accept=".json" id="import-friend"><span role="status"></span></div>' : ''}

@@ -28,6 +28,8 @@ Store originals in `private/originals/` and list them in `private/files.json`.
 }
 ```
 
+For [encrypted charts](friends.md#share-selected-charts-with-family), add a `comparisons` array of approved filenames from `private/friends/`. Omit it to exclude all comparisons. Review the full contents of each file, including notes and citations, before sealing. Everyone with the family key can read them.
+
 Face labels are optional. Use confirmed names and square crops in original pixels from the top left.
 
 ```sh

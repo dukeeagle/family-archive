@@ -18,6 +18,12 @@ For a match in your tree, **Save comparison** downloads a JSON file. Reopen it w
 
 Only this local server loads your saved cases automatically. Keep the files and exported charts private. The ordinary build excludes them. Any relatives you add to `archive/family.json` separately appear in the [reading copy](privacy.md).
 
+## Share selected charts with family
+
+With permission, add `"comparisons": ["sage.json"]` to `private/files.json`, using the filenames you reviewed in `private/friends/`. Follow [the sealing steps](privacy.md#optional-family-files). Anyone with the family key can read the **entire selected files**, including notes and sources. The same key opens all the other family files.
+
+Choose **Connection to friends → Unlock family charts**, or open **Family files** and select **Connection to friends**. Leaving the page locks the charts. Downloaded copies stay readable.
+
 ## Editing routes
 
 See the [complete fictional file](../example/friends/sage.json). Each route has a `label` and a `via` ID from the connected archive.

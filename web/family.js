@@ -1,5 +1,5 @@
 // The family link is a bearer secret. Its fragment never belongs in a request.
-function mountFamily(fragment) {
+function mountFamily(fragment, chartsOnly = false) {
   if (fragment) history.replaceState(null, '', '#family')
   const session = new AbortController()
   let alive = true,
@@ -160,12 +160,35 @@ function mountFamily(fragment) {
         : ''
     }
   }
-  function renderFiles({ homes, files, portraits }) {
+  // Decrypted comparisons stay in this session. Never register them in the
+  // public lookup, the location hash, or the local import list.
+  function renderCharts(charts) {
+    main.innerHTML = `<section class="wrap subpage friends-page">
+      <div class="sectiontitle"><h1>Connection to friends</h1>
+        <button class="action" id="family-lock">${icon('lock')} Lock</button></div>
+      <div class="friend-list" role="group" aria-label="Family charts"></div>
+      <div id="report"></div></section>`
+    $('#family-lock').onclick = lock
+    const tabs = charts.map((chart) => {
+      const tab = document.createElement('button')
+      tab.textContent = chart.name
+      tab.onclick = () => {
+        for (const other of tabs)
+          other.setAttribute('aria-pressed', String(tab === other))
+        showReport($('#report'), chart)
+      }
+      $('.friend-list').append(tab)
+      return tab
+    })
+    tabs[0].click()
+    window.scrollTo(0, 0)
+  }
+  function renderFiles({ homes, files, portraits, charts = [] }) {
     const groups = [...new Set(files.map((f) => f.group))]
     main.innerHTML = `<section class="wrap subpage family-papers">
       <div class="sectiontitle"><h1>Family papers</h1><button class="action" id="family-lock">${icon('lock')} Lock</button></div>
       <p>Leaving this page locks the files. Keep your family link to open them again.</p>
-      <div class="family-jumps">${groups.map((group, i) => `<button class="uline" data-family-section="${i}">${esc(group)}</button>`).join('')}</div>
+      <div class="family-jumps">${charts.length ? '<button class="uline" id="family-charts">Connection to friends</button>' : ''}${groups.map((group, i) => `<button class="uline" data-family-section="${i}">${esc(group)}</button>`).join('')}</div>
       <details class="family-portraits">
         <summary>Portraits · ${portraits.length}</summary>
         <p role="status"></p>
@@ -197,6 +220,7 @@ function mountFamily(fragment) {
         .join('')}
       <dialog id="family-file" aria-label="Family document"></dialog></section>`
     $('#family-lock').onclick = lock
+    if (charts.length) $('#family-charts').onclick = () => renderCharts(charts)
     mountPortraits(portraits, files)
     for (const b of $$('[data-family-section]')) {
       b.onclick = () => {
@@ -209,8 +233,8 @@ function mountFamily(fragment) {
       b.onclick = () => preview(files[Number(b.dataset.familyFile)])
   }
   main.innerHTML = `<section class="wrap subpage family-papers">
-    <div class="sectiontitle"><h1>Family papers</h1>${icon('lock')}</div>
-    <p>Open the link from your family or paste it here to see photographs, addresses and original records. Anyone with that link can read these files.</p>
+    <div class="sectiontitle"><h1>${chartsOnly ? 'Connection to friends' : 'Family papers'}</h1>${icon('lock')}</div>
+    <p>Paste your family link or key to open ${chartsOnly ? 'saved charts and their sources' : 'photographs, addresses and original records'}. Anyone with the link or key can open all family files.</p>
     <form id="family-entry" autocomplete="off">
       <label for="family-code">Family link or key</label>
       <div><input id="family-code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit" class="action">Unlock</button></div>
@@ -243,7 +267,9 @@ function mountFamily(fragment) {
       if (!alive) return
       key = imported
       const data = JSON.parse(decoder.decode(await read('index')))
-      if (alive) renderFiles(data)
+      if (!alive) return
+      if (chartsOnly && data.charts?.length) renderCharts(data.charts)
+      else renderFiles(data)
     } catch {
       key = null
       if (!alive) return

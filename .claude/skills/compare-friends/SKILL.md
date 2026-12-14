@@ -5,7 +5,7 @@ description: Check how closely two people might be related. Use for a friend’s
 
 # Compare a friend
 
-Start with the archive’s root and what the friend supplied. Keep the friend’s notes in `private/`. Never put their name in a query string or publish a comparison. Follow the [permission rules](../../../AGENTS.md#privacy) for living people.
+Start with the archive’s root and what the friend supplied. Keep the friend’s notes in `private/`. Keep their name out of query strings. Only [seal a chart](../../../docs/friends.md#share-selected-charts-with-family) when the user approves the entire comparison for everyone with the family key. Leave it out of the public archive. Follow the [permission rules](../../../AGENTS.md#privacy) for living people.
 
 1. Read `archive/family.json` and any reviewed imports. Check both parent branches, birth names, siblings, towns, dates and saved FamilySearch and WikiTree IDs. Keep [namesakes](../../../prompts/identity.md) distinct. If records can’t separate them, ask for the smallest useful clue using the [optional question tool](../../../AGENTS.md#questions).
 2. Work back from both people, one household at a time. Search the [local collections](../../../AGENTS.md#where-to-look) for each place and period. Look for closer ties through ordinary families first. Check a proposed distant line against nearer branches. Repeated online trees count as one lead.
