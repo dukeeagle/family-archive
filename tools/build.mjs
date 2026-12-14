@@ -52,7 +52,7 @@ export async function buildSite(demo = false) {
         "const P=Object.fromEntries(Object.entries(directoryIndex).filter(([,p])=>p.status!=='Tree lead'))\n",
     )
     await Bun.build({
-      entrypoints: ['src/globe.js'],
+      entrypoints: ['src/globe.js', 'src/kinship.js'],
       outdir: staging,
       format: 'iife',
       minify: true,

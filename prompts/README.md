@@ -16,7 +16,7 @@ Check the [job and the union office](work.md) separately. A [1936 newspaper](htt
 
 ## Tasks
 
-- [Add aunts, uncles and cousins](relatives.md) · [Interview me](interview.md) · [Import a GEDCOM](import.md)
+- [Compare a friend](../docs/friends.md) · [Add aunts, uncles and cousins](relatives.md) · [Interview me](interview.md) · [Import a GEDCOM](import.md)
 - [Read a census](household.md) · [Check an obituary](obituaries.md) · [Identify a photograph](photographs.md) · [Verify an online tree](trees.md)
 - [Write a biography or chapter](profiles.md) · [Add Wikipedia links](wikipedia.md) · [Find local art](art.md)
 

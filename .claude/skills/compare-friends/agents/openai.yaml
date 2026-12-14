@@ -1,0 +1,3 @@
+interface:
+  display_name: "Compare friends"
+  short_description: "Trace family connections and check the evidence for each path"

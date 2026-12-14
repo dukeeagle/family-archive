@@ -1,3 +1,4 @@
+import { readComparisons } from './friends.mjs'
 import { createServer } from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -9,7 +10,10 @@ let updating = false
 const editable =
   !process.argv.includes('--demo') && !process.argv.includes('--preview')
 const demo = process.argv.includes('--demo')
-const port = Number(process.env.PORT || (demo ? 49373 : 49372))
+const friends = process.argv.includes('--friends')
+const port = Number(
+  process.env.PORT || (demo ? 49373 : friends ? 49374 : 49372),
+)
 const host = '127.0.0.1:' + port
 const output = demo ? 'demo-dist' : 'dist'
 const types = {
@@ -113,6 +117,25 @@ createServer(async (req, res) => {
       'Content-Type',
       types[path.extname(file).toLowerCase()] || 'application/octet-stream',
     )
+    if (!blank && file === 'index.html' && (demo || friends)) {
+      // Only ever embed inert JSON. Never expose private paths or serve files from there.
+      let cases
+      try {
+        cases = JSON.stringify(readComparisons(demo)).replaceAll('<', '\\u003c')
+      } catch (error) {
+        return fail(500, error.message)
+      }
+      const html = fs.readFileSync(dest, 'utf8')
+      return res.end(
+        html.replace(
+          '</head>',
+          () =>
+            '<script type="application/json" id="friend-reports">' +
+            cases +
+            '</script></head>',
+        ),
+      )
+    }
     res.end(fs.readFileSync(dest))
   } catch {
     fail(404, 'Not found')

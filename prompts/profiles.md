@@ -1,6 +1,6 @@
 # Write a biography or chapter
 
-Use the [writing skill](../.claude/skills/write-family-history/SKILL.md) with your own family’s names and records. Here’s the kind of follow-up that improved [Sol’s biography](../docs/writing.md).
+Use the [article skill](../.claude/skills/family-articles/SKILL.md) for [inline links and citations](../docs/articles.md). Use the [writing skill](../.claude/skills/write-family-history/SKILL.md) with your own family’s names and records. Here’s the kind of follow-up that improved [Sol’s biography](../docs/writing.md).
 
 > The account of the accident skips what happened when Sol went to see his mother and brother. Read both clippings all the way through. Who else went to the hospital? Can you find anything Sol said himself?
 

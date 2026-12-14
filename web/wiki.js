@@ -42,6 +42,41 @@ function placeLink(place) {
   const key = topicsIn(place)[0]
   return key ? topicLink(key, 'Wikipedia') : ''
 }
+function articleText([content, , , links = []]) {
+  let html = '',
+    cursor = 0
+  for (const { type, key, at, length } of links) {
+    html += esc(content.slice(cursor, at))
+    const label = content.slice(at, at + length)
+    if (type === 'person')
+      html +=
+        '<a class="person-mention" data-person="' +
+        esc(key) +
+        '" href="' +
+        personHref(key) +
+        '">' +
+        esc(label) +
+        '</a>'
+    if (type === 'wiki') html += topicLink(key, label)
+    if (type === 'story')
+      html +=
+        '<a class="article-link" href="#story/' +
+        esc(key) +
+        '">' +
+        esc(label) +
+        '</a>'
+    if (type === 'source') html += external(key, label)
+    if (type === 'scan')
+      html +=
+        '<button class="article-link" data-img="' +
+        esc(key) +
+        '">' +
+        esc(label) +
+        '</button>'
+    cursor = at + length
+  }
+  return html + esc(content.slice(cursor))
+}
 function linkPassages(root, id) {
   const seen = new Set()
   // Walk plain text only. Rewriting innerHTML would drop listeners, touch
@@ -49,6 +84,14 @@ function linkPassages(root, id) {
   const paras = root.querySelectorAll(
     'article p, article td, article figcaption, .person-bio p:not(.aliases), .life-section p, .tree-notes p, .address-body p, .index-page > p',
   )
+  for (const p of paras) {
+    for (const a of p.querySelectorAll('[data-person],[data-topic]'))
+      seen.add(
+        a.dataset.person
+          ? 'person:' + a.dataset.person
+          : 'wiki:' + a.dataset.topic,
+      )
+  }
   for (const p of paras) {
     if (p.closest('.refs,.sources,button,a')) continue
     for (const node of Array.from(p.childNodes)) {
@@ -73,8 +116,9 @@ function linkPassages(root, id) {
       for (const hit of hits) {
         if (hit.at < i) continue
         const k = hit.target || hit.key
-        if (seen.has(k)) continue
-        seen.add(k)
+        const tag = (hit.target ? 'person:' : 'wiki:') + k
+        if (seen.has(tag)) continue
+        seen.add(tag)
         const a = document.createElement('a')
         a.textContent = hit.label
         if (hit.target) {
@@ -222,6 +266,7 @@ function storyIndex(key) {
   const ids = [
     ...new Set([
       String(stories[key].focus),
+      ...(stories[key].people || []),
       ...$$('p a[href^="/person/"]', article)
         .map((a) => bySlug.get(a.pathname.split('/').pop())?.id)
         .filter(Boolean),

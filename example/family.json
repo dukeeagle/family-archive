@@ -15,7 +15,7 @@
         "topics": ["Seattle", "Puget Sound"],
         "sections": [
           ["The kitchen", ["I could see Puget Sound from the landing if I stood on the second stair. We lived in Seattle then.", ["interview"]]],
-          ["After the move", ["In Portland the clock hung above the pantry. I remember it running fast. My cousin Robin Reed says it never worked at all.", ["interview", "call"]]]
+          ["After the move", ["In Portland the clock hung above the pantry. I remember it running fast. My cousin [Robin](person:robin) says it never worked at all. We disagree about [the clock](story:the-ferry).", ["interview", "call"]]]
         ]
       }
     },
@@ -53,9 +53,9 @@
       "people":["mae","robin"],
       "date":"1956–1991",
       "image":"postcard.png",
-      "summary":"One postcard, two memories and a clock that may never have run.",
+      "summary":"Rowan remembers resetting the kitchen clock after the move to Portland. Robin says it never had a minute hand.",
       "sections":[
-        ["The postcard",["The card addressed to Mae Paperboat in Seattle reads, “Set the kitchen clock by the ferry.” It has no signature.",["card"],"postcard.png"]],
+        ["The postcard",["The July 1956 postcard addressed to [Mae](person:mae) in [Seattle](wiki:Seattle) reads, [“Set the kitchen clock by the ferry.”](scan:postcard.png) It has no signature.",["card"],"postcard.png"]],
         ["Two versions",["Rowan Paperboat remembers resetting the hands in Portland. Robin Reed remembers a bare nail where the minute hand should have been.",["interview","call"]],["The card does not say who owned the clock.",["card"]]]
       ]
     }

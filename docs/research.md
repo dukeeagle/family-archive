@@ -8,7 +8,7 @@ Cite the narrowest claim the record supports. A mailing address may establish co
 
 ## Wikipedia and internal links
 
-Add public topics at the top level. Use verified English article titles and original preview text.
+For links to a relative, story, source or scan, see [linked articles](articles.md). Add public topics at the top level. Use verified English article titles and original preview text.
 
 ```json
 {

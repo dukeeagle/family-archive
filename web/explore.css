@@ -1302,7 +1302,9 @@ body.wide-tree {
   border-radius: 4px;
   padding: 10px;
   resize: vertical;
-  font: 16px/1.5 DM, sans-serif;
+  font:
+    16px/1.5 DM,
+    sans-serif;
   color: var(--ink);
 }
 #interview small {
@@ -1364,4 +1366,17 @@ body.wide-tree {
 }
 .banner:before {
   background-position: 50% var(--focus, 50%);
+}
+.article-link,
+article p a.article-link,
+article p a[target='_blank']:not(.wikilink) {
+  display: inline;
+  font: inherit;
+  padding: 0;
+  border: 0;
+  color: var(--wiki);
+  text-align: inherit;
+}
+.article-link:hover {
+  text-decoration: underline;
 }

@@ -1,0 +1,39 @@
+{
+  "name": "Sage Quill",
+  "routes": [
+    {
+      "label": "Paperboat line",
+      "via": "robin",
+      "line": [],
+      "added": ["mae"],
+      "note": "Sage says Robin Reed is their mother. If this is the same Robin, Mae Paperboat is Rowan’s grandmother and Sage’s great-grandmother.",
+      "sources": [
+        ["Fictional interview with Sage, 2024. Sage named Robin as their mother."],
+        ["Fictional family register, p. 4. Kit and Hazel were both children of Mae."]
+      ]
+    },
+    {
+      "label": "Moss line",
+      "via": "fern",
+      "line": ["Ari Quill", "Edith Moss"],
+      "proposal": {
+        "common": ["June Moss", "Cal Moss"],
+        "left": [{"name":"Lou Vale","detail":"Fern’s parent?","gap":true}]
+      },
+      "note": "A school register lists Lou and Edith together. We still need a record naming Lou as Fern’s parent.",
+      "sources": [["Fictional school register, 1931, p. 7. June and Cal are listed as parents of Lou and Edith."]]
+    },
+    {
+      "label": "Vale marriage",
+      "via": "fern",
+      "line": [{"name":"Ari Quill","detail":"Leo’s sibling?","gap":true}],
+      "marriage": {
+        "couple": ["Mira Vale","Leo Quill"],
+        "left": [],
+        "caption": "Mira was Fern’s sister. If Leo was Ari’s brother, their marriage connected the two families."
+      },
+      "note": "The wedding notice names the couple. Ari’s relationship to Leo is still uncertain.",
+      "sources": [["Fictional wedding announcement, 1962. Fern is named as Mira’s sister."]]
+    }
+  ]
+}

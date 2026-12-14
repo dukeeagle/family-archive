@@ -22,6 +22,8 @@ Give cousins and recent generations the same attention as distant ancestors. Che
 - Seek the person’s own words in letters, interviews and contemporary accounts. Check quotations against a scan or recording. Name the speaker and cite the page or timestamp. Paraphrase indirect reports. Never invent dialogue, thoughts or motives.
 - For a memoir, preserve the narrator’s voice and perspective. Attribute other people’s memories. Respect [skipped questions](../../../prompts/interview.md) and omit off-record material.
 
+Use the [article skill](../family-articles/SKILL.md) for inline citations, related chapters and Wikipedia links.
+
 ## Check the draft
 
 [Cite each paragraph](../../../docs/data.md#sources-biographies-and-chapters). Explain identity matches, spelling variants and conflicting records in the notes. If doubt changes the meaning of a claim, qualify it in the sentence too.

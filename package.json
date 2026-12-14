@@ -5,6 +5,9 @@
   "scripts": {
     "start": "bun tools/serve.mjs",
     "demo": "bun tools/serve.mjs --demo",
+    "friends": "bun tools/serve.mjs --friends",
+    "friends:check": "bun tools/friends.mjs",
+    "wiki:check": "bun tools/check-wikipedia.mjs",
     "begin": "bun tools/begin.mjs",
     "build": "bun tools/build.mjs",
     "seal": "bun tools/seal.mjs",

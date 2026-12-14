@@ -52,6 +52,7 @@ const sections = [
   ['home', 'Home'],
   ['people', 'People'],
   ['tree', 'Family tree'],
+  ['friends', 'Connection to friends'],
   ['homes', 'Addresses'],
   ['globe', 'Globe'],
   ['stories', 'Stories'],
@@ -180,8 +181,8 @@ function story(key) {
         `<h2 tabindex="-1" id="sec-${slug}">${link}</h2>` +
         rows
           .map(
-            ([text, sources, image]) =>
-              `<p>${esc(text)}</p>${refs(sources)}${image ? galleryGrid([image]) : ''}`,
+            (row) =>
+              `<p>${articleText(row)}</p>${refs(row[1])}${row[2] ? galleryGrid([row[2]]) : ''}`,
           )
           .join('')
       )
@@ -195,9 +196,7 @@ function story(key) {
 function storiesPage() {
   return (
     '<section class="wrap subpage"><h1>Family stories</h1>' +
-    (storyKeys.length
-      ? cards(storyKeys)
-      : '<p>No stories yet.</p>') +
+    (storyKeys.length ? cards(storyKeys) : '<p>No stories yet.</p>') +
     '</section>'
   )
 }
@@ -398,6 +397,7 @@ function render() {
       'wikitree',
       'familysearch',
       'tree',
+      'friends',
       'records',
       'globe',
       'homes',
@@ -424,6 +424,7 @@ function render() {
   }
   if (page === 'tree' && id?.split('/')[0] === 'cousins') view = 'cousins'
   else if (view === 'cousins') view = 'pedigree'
+  if (page === 'friends') return mountFriendsPage(id)
   if (page === 'person') {
     mountPerson(id)
     return
@@ -496,7 +497,7 @@ function render() {
     }
   }
   if (page === 'story') {
-    linkPassages(main, id)
+    linkPassages(main)
     storyIndex(id)
   }
   if (page === 'home') {

@@ -274,14 +274,15 @@ function biography(a, sources, events) {
   const used = new Set()
   const link = (id, label, title = '') =>
     `<a class="bio-anchor" href="${path}#bio-${id}"${title ? ` title="${esc(title)}"` : ''}>${esc(label)}</a>`
-  const paragraph = ([text, refs]) => {
+  const paragraph = (row) => {
+    const refs = row[1]
     const citations = keys(refs).map((key) => {
       const n = sources.indexOf(key) + 1
       const anchor = used.has(n) ? '' : ` id="bio-ref-${n}" tabindex="-1"`
       used.add(n)
       return `<sup${anchor}>${link('note-' + n, '[' + n + ']', S[key][0])}</sup>`
     })
-    return `<p>${esc(text)}${citations.join('')}</p>`
+    return `<p>${articleText(row)}${citations.join('')}</p>`
   }
   const intro = paragraph(a.bio.intro)
   const toc = []
@@ -336,6 +337,12 @@ function mountPerson(slug) {
   ]
   const controls = [
     p ? action('tree/' + a.id, 'Family tree') : '',
+    p && a.id !== rootId && lineToRoot(a.id)
+      ? action(
+          'friends/line/' + a.slug,
+          'Line to ' + familyShortName(P[rootId]),
+        )
+      : '',
     canViewFamily(a)
       ? action(cousinsPath(a), 'View as ' + familyShortName(a))
       : '',

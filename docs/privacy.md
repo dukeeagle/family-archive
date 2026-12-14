@@ -11,6 +11,8 @@ The editor listens on `127.0.0.1`. A hosted coding assistant can receive your me
 
 Git ignores your archive and private files. Protect and back them up separately.
 
+Keep [friend comparisons](friends.md) under `private/friends/`. Anyone viewing the local `bun run friends` server can read those reports. The JSON downloads, PNGs and printouts are unencrypted.
+
 ## Optional family files
 
 Store originals in `private/originals/` and list them in `private/files.json`.

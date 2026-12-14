@@ -136,15 +136,58 @@ export function prepare(data, isDemo = false) {
   const directoryIndex = {}
   const P = {}
   const slugs = new Set()
-  function paragraph([content, refs, image]) {
+  // Keep plain text for search, hover previews and exports. Only the
+  // article renderer needs the validated link positions.
+  function paragraph(row) {
+    const [content, refs = [], image] = row
     text(content)
     if (image) checkImage(image)
-    return checkRefs(refs)
+    checkRefs(refs)
+    const links = []
+    let plain = '',
+      cursor = 0
+    for (const match of content.matchAll(
+      /\[([^\[\]\n]+)\]\((person|wiki|story|source|scan):((?:[^()\n]|\([^()\n]*\))+)\)/g,
+    )) {
+      const [, label, type, key] = match
+      const targets = {
+        person: raw,
+        story: stories,
+        wiki: topics,
+        source: S,
+        scan: gallery,
+      }
+      requireKey(targets[type], key)
+      if (type === 'source')
+        assert(S[key][1], 'Inline source needs a URL: ' + key)
+      const cite =
+        type === 'source' ? key : type === 'scan' ? gallery[key][1] : null
+      if (cite && !refs.includes(cite)) refs.push(cite)
+      plain += content.slice(cursor, match.index)
+      links.push({ type, key, at: plain.length, length: label.length })
+      plain += label
+      cursor = match.index + match[0].length
+    }
+    if (links.length) {
+      row[0] = plain + content.slice(cursor)
+      row[1] = refs
+      row[3] = links
+    } else row.length = Math.min(3, row.length)
+    return refs
   }
   function section([heading, ...rows]) {
     text(heading)
     assert(rows.length, 'Section needs a paragraph: ' + heading)
     return rows.flatMap(paragraph)
+  }
+  function linkedIds(type, sections, intro) {
+    const rows = sections.flatMap(([, ...rows]) => rows)
+    if (intro) rows.push(intro)
+    return rows.flatMap((row) =>
+      (row[3] || [])
+        .filter((link) => link.type === type)
+        .map((link) => link.key),
+    )
   }
   for (const [id, p] of Object.entries(raw)) {
     identifier(id)
@@ -241,7 +284,7 @@ export function prepare(data, isDemo = false) {
       leads,
       photos,
       refs: unique(refs),
-      stories: [],
+      stories: bio ? unique(linkedIds('story', bio.sections, bio.intro)) : [],
       relations: {},
     }
     directoryIndex[id] = a
@@ -327,9 +370,14 @@ export function prepare(data, isDemo = false) {
     requireKey(P, story.focus)
     if (story.image) checkImage(story.image)
     story.sections.forEach(section)
-    for (const person of unique([story.focus, ...(story.people || [])])) {
+    for (const person of unique([
+      story.focus,
+      ...(story.people || []),
+      ...linkedIds('person', story.sections),
+    ])) {
       checkPerson(person)
-      directoryIndex[person].stories.push(id)
+      const related = directoryIndex[person].stories
+      if (!related.includes(id)) related.push(id)
     }
   }
   const ordinals = new Map()
