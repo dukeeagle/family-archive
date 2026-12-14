@@ -35,6 +35,6 @@ Back up `archive/` and `private/` separately. Git ignores both. The built site i
 
 The [1894 Des Moines directory](https://archive.org/details/1894DesMoinesAndPolkCountyIowaCityDirectory/page/n635/mode/1up) lists Cain and Isaac **Sunberg** as peddlers living at the same address.
 
-[More real examples](prompts/README.md) · [Import a tree](docs/research.md#gedcom-and-ancestry) · [Edit your archive](docs/data.md)
+[More real examples](prompts/README.md) · [Write a biography](docs/writing.md) · [Import a tree](docs/research.md#gedcom-and-ancestry) · [Edit your archive](docs/data.md)
 
 [![Bad Pelican and the Crane family, with citations and a link to Turtle Portage on the globe](assets/bad-pelican.png)](https://igel-family-archive.lukeigel.chatgpt.site/#story/pelican)

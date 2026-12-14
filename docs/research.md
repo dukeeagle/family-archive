@@ -4,7 +4,7 @@
 
 Keep a log in `private/`. For each lookup, record the person ID, claim, date range, collection, search terms and result. Include unsuccessful searches and any gaps in coverage. Save the page or line, stable URL, access date and exact reading. Flag uncertain letters, copied sources and images you could not inspect.
 
-Cite the narrowest claim the record supports. A mailing address may establish contact without proving residence. Keep conflicting dates with their respective sources.
+Cite the narrowest claim the record supports. A mailing address may establish contact without proving residence. Keep conflicting dates with their respective sources. Give readers the [reasons for your conclusion](writing.md) in a footnote, even when the full search log stays private.
 
 ## Wikipedia and internal links
 

@@ -37,7 +37,17 @@ After edits, run `bun run build` and refresh. Restart `bun run start` if you cre
 
 ## Sources, biographies and chapters
 
-Each source key maps to a label and optional public URL. Include the creator, document, page or timestamp and date. Cite keys in `refs`. A biography paragraph contains text and a list of source keys.
+Each entry in `sources` holds a label and an optional public URL. Include the creator, document, page or timestamp and date. When the evidence needs [explanation](writing.md), append a short note to the label. It appears everywhere you cite that key. This fictional interview supplies the next two paragraphs.
+
+```json
+{
+  "sources": {
+    "account": ["Recorded interview, 4 May 2024, 08:12. The speaker dates the move to 1991 and refers to the first month on the job as “that June.”"]
+  }
+}
+```
+
+Use `refs` for general sources about a person. For a biography, list source keys after the text of each paragraph they support. Biographies show numbered footnotes. Chapters show expandable sources.
 
 ```json
 {
