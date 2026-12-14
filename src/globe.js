@@ -25,17 +25,17 @@ const peopleIds = [...new Set(atlas.events.map((e) => String(e.id)))].sort(
 )
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x))
 const palette = [
-  '#b4472b',
-  '#087b70',
-  '#ae7210',
-  '#5652a2',
-  '#335f95',
-  '#af5081',
+  '#f3007b',
+  '#008ca5',
+  '#ed6009',
+  '#8230da',
+  '#1749c9',
+  '#8e1946',
 ]
 const colors = Object.fromEntries(
   branches.map((name, i) => [name, palette[i % palette.length]]),
 )
-const color = (e) => colors[branch(e.id)] || '#455966'
+const color = (e) => colors[branch(e.id)] || '#c3126b'
 const option = (value, text) =>
   `<option value="${esc(value)}">${esc(text)}</option>`
 const focusIds = featured.filter((i) => peopleIds.includes(i))
@@ -178,31 +178,41 @@ function mount(start, startYear, ordinal) {
       y,
       R,
     )
-    sea.addColorStop(0, '#e5f1f4')
-    sea.addColorStop(0.8, '#c6dfe7')
-    sea.addColorStop(1, '#adccd7')
-    paint(sphere, sea, '#89acb6', 1)
-    paint(grid, null, '#54879955', 0.65)
+    sea.addColorStop(0, '#ffffff')
+    sea.addColorStop(0.55, '#edf3ff')
+    sea.addColorStop(0.86, '#d3dbff')
+    sea.addColorStop(1, '#888fe7')
+    paint(sphere, sea, '#8e95e4', 1)
+    paint(grid, null, '#5c6de04d', 0.65)
     const quick = drag && zoom < 3
     const coast = quick ? coarse : land
-    paint(coast, null, '#79a5b941', 3)
-    paint(coast, '#faf5e3', '#a29e86', 0.65)
+    const ink = base.createLinearGradient(x - R, y - R, x + R, y + R)
+    ink.addColorStop(0, '#65caff')
+    ink.addColorStop(0.32, '#3031fc')
+    ink.addColorStop(0.64, '#1717d9')
+    ink.addColorStop(1, '#100e76')
+    // Lighten the land as the view closes in on individual towns.
+    base.globalAlpha = clamp(3 / zoom, 0.16, 1)
+    paint(coast, ink, '#1416c9', 0.65)
+    base.globalAlpha = 1
     if (!quick) {
-      paint(borders, null, '#bdb59f', 0.65)
+      paint(borders, null, '#abb6ffad', 0.65)
       if (zoom > 8 && Math.abs(lon + 92) < 14 && Math.abs(lat - 45) < 11)
-        paint(localWater, '#aaccdc')
-      paint(lakes, '#a5cbd9')
-      paint(rivers, null, '#87afbfbb', Math.min(1.2, 0.4 * zoom))
+        paint(localWater, '#f1f6ff')
+      paint(lakes, '#e6edff')
+      paint(rivers, null, '#9dccffbb', Math.min(1.2, 0.4 * zoom))
     }
-    const shade = base.createRadialGradient(x, y, R * 0.78, x, y, R)
-    shade.addColorStop(0, '#68867c00')
-    shade.addColorStop(1, '#54716f3b')
-    paint(sphere, shade, '#729194', 0.9)
+    const shade = base.createRadialGradient(x, y, R * 0.82, x, y, R)
+    shade.addColorStop(0, '#2021c000')
+    shade.addColorStop(0.75, '#2922c635')
+    shade.addColorStop(0.94, '#e4ebff99')
+    shade.addColorStop(1, '#9197f869')
+    paint(sphere, shade, '#8b90d9', 0.9)
     if (zoom <= 1.04) {
       base.beginPath()
       base.arc(x, y, R + 4, 0, 2 * Math.PI)
       base.lineWidth = 0.6
-      base.strokeStyle = '#a1b5b4'
+      base.strokeStyle = '#c0c6ff'
       base.stroke()
     }
     base.restore()
@@ -234,7 +244,11 @@ function mount(start, startYear, ordinal) {
         )
       )
         continue
-      ctx.fillStyle = water ? '#436e82' : '#766f59'
+      ctx.lineJoin = 'round'
+      ctx.lineWidth = 2.5
+      ctx.strokeStyle = water ? '#ffffffbf' : '#131583b8'
+      ctx.strokeText(name, x, y)
+      ctx.fillStyle = water ? '#434792' : '#ffffff'
       ctx.fillText(name, x, y)
       used.push([x, y, half])
     }
@@ -275,9 +289,14 @@ function mount(start, startYear, ordinal) {
       const active = b.id === picked?.id
       ctx.beginPath()
       path({ type: 'LineString', coordinates: [coord(a), coord(b)] })
+      ctx.globalAlpha = active ? 1 : 0.6
+      if (active) {
+        ctx.strokeStyle = '#ffffffde'
+        ctx.lineWidth = 4
+        ctx.stroke()
+      }
       ctx.strokeStyle = color(b)
-      ctx.globalAlpha = active ? 0.95 : 0.5
-      ctx.lineWidth = active ? 1.9 : 1.1
+      ctx.lineWidth = active ? 2.1 : 1.1
       ctx.stroke()
       if (active && movement < 1 && b === picked) {
         const point = geoInterpolate(coord(a), coord(b))(movement)
@@ -330,7 +349,7 @@ function mount(start, startYear, ordinal) {
       if (e.precision !== 'town' && !old) {
         ctx.beginPath()
         ctx.arc(x, y, 8, 0, 7)
-        ctx.strokeStyle = '#112c2caa'
+        ctx.strokeStyle = '#11113cbb'
         ctx.stroke()
       }
     }
@@ -378,7 +397,7 @@ function mount(start, startYear, ordinal) {
             ctx.moveTo(p.x, p.y)
             ctx.lineTo(x + Math.sign(p.x - x) * 32, y - 4)
             ctx.lineWidth = 1
-            ctx.strokeStyle = '#29443c'
+            ctx.strokeStyle = '#363985'
             ctx.stroke()
           }
         }
@@ -386,8 +405,8 @@ function mount(start, startYear, ordinal) {
         ctx.font = 'bold 13px DM, sans-serif'
         ctx.textAlign = 'center'
         ctx.lineWidth = 3
-        ctx.strokeStyle = '#fffef8'
-        ctx.fillStyle = '#1c3736'
+        ctx.strokeStyle = '#ffffff'
+        ctx.fillStyle = '#161747'
         ctx.strokeText(name, x, y)
         ctx.fillText(name, x, y)
         used.push([x, y])

@@ -357,7 +357,7 @@ function mapPage() {
       return `<div class="mnode" style="left:${x}px;top:${y}px">${node(id)}</div>`
     }),
   )
-  return `<div id="canvas" style="--card-w:${w}px;--card-h:${h}px;width:${width}px;height:${height}px"><svg width="${width}" height="${height}" stroke="#879a90" fill="none" stroke-width="1.5" aria-hidden="true">${edges.join('')}</svg>${nodes.join('')}</div>`
+  return `<div id="canvas" style="--card-w:${w}px;--card-h:${h}px;width:${width}px;height:${height}px"><svg width="${width}" height="${height}" stroke="var(--branch)" fill="none" stroke-width="1.5" aria-hidden="true">${edges.join('')}</svg>${nodes.join('')}</div>`
 }
 let treeScale = {},
   expanded = false

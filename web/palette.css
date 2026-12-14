@@ -1,0 +1,18 @@
+/* Shared by the blank editor, the demo and built archives. */
+:root {
+  --paper: #fff;
+  --ink: #101018;
+  --stone: #45465d;
+  --muted: #62637b;
+  --accent: #1717e6;
+  --wiki: #232aca;
+  --violet: #5732bd;
+  --pink: #e00075;
+  --berry: #ae095c;
+  --wash: #f5f5ff;
+  --tint: #e9eaff;
+  --line: #e2e3f1;
+  --rule: #d3d5ed;
+  --control: #b4b8d6;
+  --branch: #878dd1;
+}

@@ -1,7 +1,5 @@
 /* The article column and the family tree use the same reference box. */
 :root {
-  --wiki: #315fa9;
-  --rule: #d5dadd;
   --side: 239px;
 }
 .tree-layout,
@@ -59,7 +57,7 @@
   display: block;
   margin: 0;
   padding: 0;
-  border: 1px solid #acb4ba;
+  border: 1px solid var(--control);
   background: white;
   font-size: 13px;
   line-height: 1.4;
@@ -76,7 +74,7 @@
   font: 700 19px/1.2 var(--ser);
   padding: 11px 8px;
   letter-spacing: -0.02em;
-  background: #f5f7f6;
+  background: var(--wash);
 }
 .info-card dl {
   margin: 0;
@@ -85,7 +83,7 @@
   display: grid;
   grid-template-columns: 32% 1fr;
   gap: 6px;
-  border-top: 1px solid #e2e6e7;
+  border-top: 1px solid var(--line);
   padding: 8px 10px;
 }
 .info-card dt {
@@ -101,7 +99,7 @@
 }
 .info-card .portrait {
   padding: 9px;
-  border-top: 1px solid #d6dcde;
+  border-top: 1px solid var(--line);
 }
 .info-card .portrait img {
   max-height: 268px;
@@ -168,7 +166,7 @@ article p a.uline[href^='/person/'] {
   border: none;
 }
 a.wikilink:after {
-  color: #53719b;
+  color: var(--wiki);
   font-size: 0.66em;
 }
 .info-card a:hover,
@@ -177,7 +175,7 @@ a.wikilink:after {
 article a[href^='/person/']:hover,
 a.wikilink:hover,
 a.person-mention:hover {
-  color: #1a4991;
+  color: var(--berry);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -200,10 +198,10 @@ a.person-mention:hover {
   );
   margin: 0;
   padding: 0 14px 12px;
-  border: 1px solid #b8c2c9;
+  border: 1px solid var(--control);
   border-radius: 3px;
   max-width: calc(100vw - 16px);
-  box-shadow: 0 4px 22px #1d30262b;
+  box-shadow: 0 4px 22px #1712572b;
   z-index: 25;
 }
 .wiki-panel header {
@@ -299,7 +297,7 @@ a.person-mention:hover {
   font-weight: 400;
 }
 .treepage .tabs [aria-pressed='true'] {
-  color: var(--forest);
+  color: var(--accent);
   text-shadow:
     0.35px 0 currentColor,
     -0.35px 0 currentColor;
@@ -327,7 +325,7 @@ a.person-mention:hover {
   -webkit-touch-callout: none;
   overflow-anchor: none;
   scrollbar-width: thin;
-  scrollbar-color: #a6b4ad transparent;
+  scrollbar-color: var(--branch) transparent;
   direction: ltr;
 }
 .scroll-view:active {
@@ -344,7 +342,7 @@ a.person-mention:hover {
   transform-origin: 0 0;
 }
 .tree-frame {
-  border: 1px solid #cdd6d1;
+  border: 1px solid var(--control);
   border-radius: 4px;
   min-width: 0;
   background: white;
@@ -356,7 +354,7 @@ a.person-mention:hover {
   min-height: 44px;
   gap: 8px;
   padding: 2px 8px;
-  border-bottom: 1px solid #d4dbd7;
+  border-bottom: 1px solid var(--rule);
 }
 .tree-controls small {
   font: 12px/1.3 DM;
@@ -383,7 +381,7 @@ a.person-mention:hover {
   white-space: nowrap;
 }
 .zoom-strip button:disabled {
-  color: #a3aaa7;
+  color: var(--branch);
   cursor: default;
 }
 .zoom-strip button:enabled:hover {
@@ -407,7 +405,7 @@ a.person-mention:hover {
   content: '';
   height: 18px;
   left: -5px;
-  border-left: 1px solid #d4d9d6;
+  border-left: 1px solid var(--rule);
 }
 .zoom-strip .icon {
   width: 17px;
@@ -415,8 +413,8 @@ a.person-mention:hover {
 }
 #viewport {
   height: clamp(270px, var(--branch-height, 315px), 450px);
-  background-color: #f3f5f1;
-  background-image: radial-gradient(#cfd8d1 0.8px, transparent 0.95px);
+  background-color: var(--wash);
+  background-image: radial-gradient(var(--rule) 0.8px, transparent 0.95px);
   background-size: 15px 15px;
 }
 .map #viewport {
@@ -454,7 +452,7 @@ body.wide-tree {
 }
 .tree-frame.expanded [data-wide] {
   color: white;
-  background: var(--forest);
+  background: var(--accent);
 }
 #canvas svg {
   pointer-events: none;
@@ -479,14 +477,14 @@ body.wide-tree {
   padding: 8px;
   font-size: 14px;
   line-height: 1.19;
-  color: #202823;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 .node {
   background: #fff;
-  border: 1px solid #bdc8c0;
+  border: 1px solid var(--control);
   border-radius: 4px;
-  box-shadow: 0 1px 3px #344c3a0b;
+  box-shadow: 0 1px 3px #14125d12;
 }
 .familyview .node:has(img) {
   padding-left: 52px;
@@ -506,7 +504,7 @@ body.wide-tree {
 }
 .node small {
   font-size: 12px;
-  color: #555f58;
+  color: var(--stone);
   line-height: 1.24;
   margin-top: 4px;
   text-wrap: balance;
@@ -524,19 +522,19 @@ body.wide-tree {
 .node.Disputed:not(.chosen),
 .node.Lead:not(.chosen) {
   border-style: dashed;
-  border-color: #975c30;
+  border-color: var(--pink);
 }
 .node.chosen {
-  background: var(--forest);
-  border-color: var(--forest);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 .node.chosen small {
-  color: #f2f6f0;
+  color: var(--tint);
 }
 .node:not(.none):hover {
-  border-color: var(--forest);
-  box-shadow: 0 0 0 1px var(--forest);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 .mnode .node {
   width: 100%;
@@ -546,7 +544,7 @@ body.wide-tree {
 .familyview {
   --gap: 26px;
   --space: 7px;
-  --stroke: #879a90;
+  --stroke: var(--branch);
   min-height: 0;
   text-align: center;
   padding: 24px 8px;
@@ -684,7 +682,7 @@ body.wide-tree {
   text-decoration: underline;
 }
 .viewtop .zoom-strip button:hover {
-  background: #3c4b45;
+  background: var(--stone);
 }
 .lightbox {
   flex: 1;
@@ -904,7 +902,7 @@ body.wide-tree {
 .kin-return {
   display: inline-block;
   margin-bottom: 10px;
-  color: #2456aa;
+  color: var(--wiki);
 }
 .kin-group {
   display: grid;
@@ -949,7 +947,7 @@ body.wide-tree {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #2456aa;
+  color: var(--wiki);
   min-width: 0;
   overflow-wrap: anywhere;
   line-height: 1.3;
@@ -1117,7 +1115,7 @@ body.wide-tree {
   padding: 4px 1px;
 }
 .life-page :is(li, sup):target {
-  background: #fff1c9;
+  background: #ffd7ee;
 }
 .life-nav {
   display: flex;
@@ -1230,8 +1228,8 @@ body.wide-tree {
   }
 }
 #demo {
-  background: #f3e9c9;
-  color: #5d4811;
+  background: linear-gradient(110deg, var(--tint), #f3eeff 55%, #ffeaf6);
+  color: var(--ink);
   text-align: center;
   font-size: 13px;
   padding: 6px 10px;
@@ -1285,7 +1283,7 @@ body.wide-tree {
 #interview summary {
   margin: 18px 0;
   cursor: pointer;
-  color: var(--forest);
+  color: var(--accent);
 }
 #interview form {
   display: grid;
@@ -1300,7 +1298,7 @@ body.wide-tree {
   min-width: 0;
   width: 100%;
   background: white;
-  border: 1px solid #c4cfc7;
+  border: 1px solid var(--control);
   border-radius: 4px;
   padding: 10px;
   resize: vertical;

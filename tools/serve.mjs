@@ -90,6 +90,7 @@ createServer(async (req, res) => {
     if (
       ![
         'welcome.html',
+        'palette.css',
         'oak.svg',
         'fonts/serif.woff',
         'fonts/italic.woff',

@@ -36,7 +36,7 @@
   padding: 8px 11px;
   color: var(--ink);
   background: white;
-  border: 1px solid #bfc8c2;
+  border: 1px solid var(--control);
   border-radius: 5px;
 }
 .friend-form textarea {
@@ -50,7 +50,7 @@
   margin: 5px 0 8px;
 }
 .friend-form textarea:focus-visible {
-  outline: 3px solid #cc8736;
+  outline: 3px solid var(--pink);
   outline-offset: 3px;
 }
 .friend-form .action,
@@ -92,7 +92,7 @@
   margin: 6px 0;
 }
 .friend-result .friend-sources a {
-  color: #2456aa;
+  color: var(--wiki);
   font-size: 14px;
 }
 .friend-result .friend-sources a:hover {
@@ -129,23 +129,21 @@
   }
 }
 .kin-plate {
-  --gold: #ab803d;
-  --navy: #193646;
-  --a: #205a51;
-  --b: #894333;
+  --a: var(--accent);
+  --b: var(--berry);
   container-type: inline-size;
   box-sizing: border-box;
   margin: 0;
-  color: var(--navy);
+  color: var(--ink);
   font:
     16px/1.3 Georgia,
     'Times New Roman',
     serif;
   text-align: center;
   overflow-wrap: anywhere;
-  background: #faf7ee;
+  background: var(--wash);
   padding: 4%;
-  border-block: 4px double #b6955d;
+  border-block: 4px double var(--rule);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -159,7 +157,7 @@
     Arial,
     sans-serif;
   text-transform: uppercase;
-  color: #886025;
+  color: var(--violet);
   letter-spacing: 0.2em;
 }
 .kin-plate h2 {
@@ -175,7 +173,7 @@
     italic clamp(19px, 3.6cqw, 43px)/1.12 Cormorant,
     Georgia,
     serif;
-  color: #505f6b;
+  color: var(--stone);
 }
 .kin-plate .line-note {
   text-align: center;
@@ -191,7 +189,7 @@
   position: relative;
   margin: 2.7cqw 0 0;
   padding-top: 2.25cqw;
-  border-top: 1px solid #cfb58c;
+  border-top: 1px solid var(--rule);
   font:
     bold clamp(20px, 3.65cqw, 45px)/1.16 Cormorant,
     Georgia,
@@ -201,8 +199,8 @@
 .kin-plate .line-root:before {
   content: '◆';
   position: absolute;
-  background: #faf7ee;
-  color: var(--gold);
+  background: var(--wash);
+  color: var(--violet);
   font: clamp(10px, 1.5cqw, 18px)/1 sans-serif;
   top: 0;
   left: 50%;
@@ -220,7 +218,7 @@
   width: 60%;
   height: 3cqw;
   margin: 3cqw auto 0;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--violet);
   border-bottom: 0;
   position: relative;
 }
@@ -230,7 +228,7 @@
   margin: -2.5cqw auto 0;
   width: 1px;
   height: 2.5cqw;
-  background: var(--gold);
+  background: var(--violet);
 }
 .kin-plate .line-row {
   display: grid;
@@ -248,7 +246,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.8cqw;
-  color: #586670;
+  color: var(--muted);
   font:
     bold clamp(11px, 1.68cqw, 20px)/1.25 DM,
     Arial,
@@ -259,7 +257,7 @@
 .kin-plate .line-rank:after {
   content: '';
   flex: 1;
-  border-top: 1px dashed #bd9153;
+  border-top: 1px dashed var(--branch);
 }
 .kin-plate .line-cell {
   display: grid;
@@ -297,7 +295,7 @@
 }
 .kin-plate small {
   display: block;
-  color: #645439;
+  color: var(--violet);
   font:
     clamp(10px, 1.46cqw, 17px)/1.25 DM,
     Arial,
@@ -317,7 +315,7 @@
 }
 .kin-plate .line-gap {
   display: block;
-  border-top: 1px solid #cfb58c;
+  border-top: 1px solid var(--rule);
   padding-top: 1.7cqw;
   margin-top: 1.6cqw;
   font:

@@ -5,12 +5,12 @@
   margin-top: 32px;
 }
 .hero-links a:last-child {
-  color: #fffcf3;
-  background: #142a25aa;
-  border: 1px solid #fff8dc88;
+  color: var(--paper);
+  background: #111233aa;
+  border: 1px solid #ffffff88;
 }
 .hero-links a:last-child:hover {
-  background: #162e29;
+  background: #131338;
 }
 @media (min-width: 801px) and (max-width: 1190px) {
   .bar,
@@ -45,7 +45,7 @@
     16px DM,
     sans-serif;
   padding: 6px 8px;
-  border: 1px solid #bfc9c4;
+  border: 1px solid var(--control);
   border-radius: 4px;
   background: white;
   width: 264px;
@@ -60,7 +60,7 @@
   height: clamp(556px, calc(100svh - 215px), 632px);
 }
 .ocean {
-  background: #fbfcfa;
+  background: var(--wash);
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   min-width: 0;
@@ -87,7 +87,7 @@
     sans-serif;
   position: absolute;
   transform: translateX(-50%);
-  color: #192920;
+  color: var(--ink);
   border-radius: 3px;
   text-align: center;
   max-width: 170px;
@@ -96,8 +96,8 @@
   text-overflow: ellipsis;
   padding: 4px 9px;
   background: white;
-  border: 1px solid #adbdb8;
-  box-shadow: 0 1px 3px #21362f16;
+  border: 1px solid var(--control);
+  box-shadow: 0 1px 3px #19146116;
   pointer-events: none;
 }
 .earthtools {
@@ -105,7 +105,7 @@
   right: 12px;
   bottom: 12px;
   display: grid;
-  border: 1px solid #c8d1cd;
+  border: 1px solid var(--control);
   border-radius: 5px;
   background: #ffffffef;
   overflow: hidden;
@@ -118,7 +118,7 @@
   place-items: center;
 }
 .earthtools button + button {
-  border-top: 1px solid #c8d1cd;
+  border-top: 1px solid var(--control);
 }
 .earthtools button:hover,
 .timebar button:hover {
@@ -137,7 +137,7 @@
     sans-serif;
   pointer-events: none;
   color: var(--stone);
-  background: #fbfcfae8;
+  background: #ffffffeb;
   padding: 3px 8px;
   border-radius: 3px;
 }
@@ -186,7 +186,7 @@
   cursor: default;
 }
 .timebar #play {
-  background: var(--forest);
+  background: var(--accent);
   color: white;
   font: bold 16px DM;
 }
@@ -214,8 +214,8 @@
   position: absolute;
   background: linear-gradient(
     90deg,
-    var(--forest) var(--through),
-    #c6d1cb var(--through)
+    var(--accent) var(--through),
+    var(--rule) var(--through)
   );
   pointer-events: none;
 }
@@ -224,14 +224,14 @@
   height: 17px;
   width: 17px;
   border-radius: 50%;
-  background: var(--forest);
+  background: var(--accent);
   border: 2px solid white;
-  box-shadow: 0 0 0 1px var(--forest);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 .rail input::-moz-range-thumb {
   height: 16px;
   width: 16px;
-  background: var(--forest);
+  background: var(--accent);
   border-radius: 50%;
 }
 .bars {
@@ -243,7 +243,7 @@
   pointer-events: none;
 }
 .bars i {
-  background: #90aaa0;
+  background: var(--branch);
   flex: 1;
 }
 .years {
@@ -332,15 +332,15 @@
   align-items: baseline;
   width: 100%;
   padding: 13px clamp(22px, 2.4vw, 44px);
-  border-bottom: 1px solid #dedfd5;
+  border-bottom: 1px solid var(--line);
   font-size: 15px;
 }
 .ledgerlist button:hover {
   background: var(--wash);
 }
 .ledgerlist button[aria-current='true'] {
-  background: #ebeada;
-  box-shadow: inset 4px 0 #aa653d;
+  background: var(--tint);
+  box-shadow: inset 4px 0 var(--pink);
 }
 .ledgerlist button:focus-visible {
   outline-offset: -4px;
@@ -491,19 +491,19 @@ summary {
 article a.wikilink {
   display: inline;
   color: inherit;
-  border-bottom: 1px dotted #827456;
+  border-bottom: 1px dotted var(--violet);
 }
 .wikilink:after {
   content: 'W';
   font: 10px Georgia;
   vertical-align: super;
-  color: #805126;
+  color: var(--violet);
   margin-left: 2px;
 }
 .wiki-panel {
   position: fixed;
   z-index: 12;
-  box-shadow: 0 10px 36px #13241c30;
+  box-shadow: 0 10px 36px #100d4830;
   background: var(--paper);
   padding: 16px 19px;
   border: 1px solid var(--line);

@@ -61,7 +61,7 @@
   background: var(--wash);
 }
 .family-faces button:hover canvas {
-  outline: 2px solid var(--forest);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .family-papers > p {
@@ -82,7 +82,7 @@
 #family-code {
   flex: 1;
   min-width: 0;
-  border: 1px solid #a2afa7;
+  border: 1px solid var(--control);
   padding: 8px;
   border-radius: 5px;
   font-size: 16px;
@@ -118,7 +118,7 @@ button.family-row:hover {
 }
 .family-row .icon {
   width: 16px;
-  color: var(--forest);
+  color: var(--accent);
 }
 .family-row strong {
   display: block;

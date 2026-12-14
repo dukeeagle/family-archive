@@ -4,6 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Start a family archive</title>
   <link rel="icon" href="/oak.svg" />
+  <link rel="stylesheet" href="/palette.css" />
   <style>
     @font-face {
       font-family: Book;
@@ -23,8 +24,8 @@
     }
     body {
       margin: 0;
-      background: #f8f6ef;
-      color: #183b32;
+      background: #f8f8f5;
+      color: var(--ink);
       font:
         16px/1.5 Text,
         sans-serif;
@@ -44,7 +45,8 @@
     header:after {
       content: '';
       flex: 1;
-      border-top: 1px solid #bfc5b7;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), var(--pink));
     }
     h1 {
       font:
@@ -54,7 +56,7 @@
       margin: 36px 0 16px;
     }
     em {
-      color: #986039;
+      color: var(--berry);
     }
     form {
       display: grid;
@@ -68,17 +70,17 @@
       display: block;
       width: 100%;
       margin-top: 7px;
-      border: 1px solid #cccabc;
+      border: 1px solid var(--control);
       border-radius: 5px;
       padding: 12px;
       color: inherit;
-      background: #fffef9;
+      background: var(--paper);
       font:
         16px/1.45 Text,
         sans-serif;
     }
     input:focus {
-      outline: 2px solid #75967a;
+      outline: 2px solid var(--pink);
     }
     fieldset {
       min-width: 0;
@@ -98,7 +100,7 @@
       }
     }
     button {
-      background: #204a3e;
+      background: var(--accent);
       color: white;
       cursor: pointer;
       border: 0;
@@ -108,15 +110,15 @@
       justify-self: start;
     }
     button:hover {
-      background: #2c6151;
+      background: var(--violet);
     }
     small {
-      color: #54615b;
+      color: var(--stone);
       display: block;
       line-height: 1.6;
     }
     #status {
-      color: #8a3716;
+      color: var(--berry);
     }
   </style>
   <main>
