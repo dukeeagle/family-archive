@@ -1,5 +1,4 @@
 import fs from 'node:fs'
-import { pathToFileURL } from 'node:url'
 import { createInterface } from 'node:readline/promises'
 
 export function startFamily({ name, parents = [], memory = '' }) {
@@ -7,15 +6,27 @@ export function startFamily({ name, parents = [], memory = '' }) {
     typeof name !== 'string' ||
     !name.trim() ||
     !Array.isArray(parents) ||
-    !parents.every((p) => typeof p === 'string') ||
     typeof memory !== 'string'
   )
     throw Error('Check the names and try again.')
   const people = { me: { name: name.trim(), parents: [], refs: ['account'] } }
-  for (const parent of parents.map((p) => p.trim()).filter(Boolean)) {
+  for (const parent of parents) {
+    const {
+      name,
+      life = '',
+      place = '',
+    } = typeof parent === 'string' ? { name: parent } : (parent ?? {})
+    if (![name, life, place].every((field) => typeof field === 'string'))
+      throw Error('Check the parent’s name, dates and place.')
+    if (!name.trim()) {
+      if (life.trim() || place.trim()) throw Error('Enter a parent’s name.')
+      continue
+    }
     const id = 'parent-' + (people.me.parents.length + 1)
     people.me.parents.push(id)
-    people[id] = { name: parent, refs: ['account'] }
+    people[id] = { name: name.trim(), refs: ['account'] }
+    if (life.trim()) people[id].life = life.trim()
+    if (place.trim()) people[id].place = place.trim()
   }
   if (memory.trim())
     people.me.bio = { intro: [memory.trim(), ['account']], sections: [] }
@@ -35,37 +46,31 @@ export function startFamily({ name, parents = [], memory = '' }) {
     { flag: 'wx', mode: 0o600 },
   )
 }
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+
+async function readNames() {
   const input = createInterface({
     input: process.stdin,
     output: process.stdout,
   })
   try {
-    if (fs.existsSync('archive/family.json'))
-      throw Error(
-        'An archive already exists. Edit archive/family.json to continue.',
-      )
-    if (!process.stdin.isTTY) {
-      let data = ''
-      for await (const line of input) data += line + '\n'
-      startFamily(JSON.parse(data))
-    } else {
-      const name = await input.question('Your name (a nickname is fine) → ')
-      const parents = []
-      while (true) {
-        const parent = await input.question(
-          'Parent or caregiver to link as a parent (Enter to finish) → ',
-        )
-        if (!parent.trim()) break
-        parents.push(parent)
-      }
-      const memory = await input.question(
-        'One memory in your own words (optional) → ',
-      )
-      startFamily({ name, parents, memory })
+    const name = await input.question('Your name → ')
+    const parents = []
+    while (true) {
+      const parent = await input.question('Parent (Enter to finish) → ')
+      if (!parent.trim()) break
+      parents.push(parent)
     }
-    console.log('Created archive/family.json. Run npm start to see your tree.')
+    return { name, parents }
   } finally {
     input.close()
   }
+}
+
+if (import.meta.main) {
+  if (fs.existsSync('archive/family.json'))
+    throw Error('Edit the existing archive/family.json to continue.')
+  startFamily(process.stdin.isTTY ? await readNames() : await Bun.stdin.json())
+  console.log(
+    'Created archive/family.json. Run bun run start to see your tree.',
+  )
 }

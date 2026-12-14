@@ -3,21 +3,22 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node tools/serve.mjs",
-    "demo": "node tools/serve.mjs --demo",
-    "begin": "node tools/begin.mjs",
-    "build": "node tools/build.mjs",
-    "seal": "node tools/seal.mjs",
-    "test": "node --test",
-    "preview": "node tools/serve.mjs --preview"
+    "start": "bun tools/serve.mjs",
+    "demo": "bun tools/serve.mjs --demo",
+    "begin": "bun tools/begin.mjs",
+    "build": "bun tools/build.mjs",
+    "seal": "bun tools/seal.mjs",
+    "test": "bun test",
+    "preview": "bun tools/serve.mjs --preview",
+    "banner": "DISABLE_SYSTEM_FONTS_LOAD=1 bun -i tools/banner.mjs"
   },
   "devDependencies": {
     "d3-geo": "3.1.2",
-    "esbuild": "0.28.2",
     "topojson-client": "3.1.0",
     "world-atlas": "2.0.2"
   },
   "engines": {
-    "node": ">=20"
-  }
+    "bun": ">=1.3.0"
+  },
+  "packageManager": "bun@1.4.0"
 }

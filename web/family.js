@@ -168,7 +168,6 @@ function mountFamily(fragment) {
       <div class="family-jumps">${groups.map((group, i) => `<button class="uline" data-family-section="${i}">${esc(group)}</button>`).join('')}</div>
       <details class="family-portraits">
         <summary>Portraits · ${portraits.length}</summary>
-        <p>Select a portrait to see the full photograph.</p>
         <p role="status"></p>
         <div class="family-faces">${portraits.map((p) => `<button><canvas width="256" height="256" aria-hidden="true"></canvas>${esc(p.name)}</button>`).join('')}</div>
       </details>

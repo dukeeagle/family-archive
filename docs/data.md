@@ -1,87 +1,87 @@
-# Field guide
+# Editing the archive
 
-[Start here](../README.md) · [Interview library](../prompts/README.md) · [Research](research.md) · [Privacy](privacy.md)
+Run `bun run begin` for interactive setup or pipe JSON on standard input. This fictional example shows both parent formats.
 
-## The smallest archive
+```sh
+bun run begin <<'JSON'
+{
+  "name": "John Smith",
+  "parents": [
+    {"name": "Jo Chen", "life": "Born around 1964", "place": "Taipei"},
+    "Alex Smith"
+  ]
+}
+JSON
+```
 
-Run `npm run begin` once or create `archive/family.json` directly. This is the complete shape for one person, using a placeholder you replace.
+The command creates `archive/family.json` once. An optional `memory` string becomes the introduction. On Home, use **Add to my biography** to write freely or pick a question. To start manually, use this minimum file.
 
 ```json
 {
   "title": "My family archive",
   "root": "me",
-  "people": {
-    "me": { "name": "My chosen name", "refs": ["account"] }
-  },
-  "sources": { "account": ["My first-person account"] }
+  "people": {"me": {"name": "My name", "refs": ["account"]}},
+  "sources": {"account": ["My first-person account"]}
 }
 ```
 
-For a real session write the speaker’s name, including accents, instead of the placeholder. Use the [fictional archive](../example/family.json) as a field reference only. Save as UTF-8. After editing, run `npm run build` and refresh the browser. If the welcome screen was already running before a manual first edit, restart `npm start`.
-
-The local server at [127.0.0.1](http://127.0.0.1:49372/) serves the reading copy. Set `PORT` to use another port. Run one editor per checkout. Keep a backup before bulk edits. Each build replaces the output, including any sealed files. [Seal again](privacy.md) after a final build.
+After edits, run `bun run build` and refresh. Restart `bun run start` if you created the first file while the welcome page was open. Set `PORT` for another port. Each build replaces `dist/`, including [sealed files](privacy.md).
 
 ## People and connections
 
-- Each key under `people` is a permanent ID. Use lowercase ASCII letters, numbers and hyphens. Avoid `all`, `cousins` and built-in object names. A separate unique `slug` controls the profile URL. It defaults to the ID. Changing the display name leaves the URL intact.
-- Add `"parents": ["p1", "p2"]` to the child and give each ID its own person entry. Use any number of known parents. Children and shared-parent siblings appear automatically. A known sibling with unknown parents can be listed in `siblings`. Use `partners` and `spouses` only when supported. Each of these is reciprocal.
-- For other ties use `"relations": {"Guardian": ["p3"]}`. Add the corresponding role on the other page if known. Keep the speaker’s distinctions between adoptive, birth, step and chosen family in the note. Only the main parent links participate in ancestry calculations.
-- Optional fields include `short`, `aka` (alternate names as an array), `life` (display text), `place`, `branch` (a human-readable label distinct from IDs), `note`, `kin`, `compare` (other IDs), `portrait` (one gallery filename) and `photos` (gallery filenames). Top-level `description` and `featured` (ordered person IDs) control the home page.
-- Use `status` to describe the link. Options are `Family account` (default), `Documented`, `Probable`, `Proposed`, `Disputed`, `Lead` and `Tree lead`. A Tree lead has a searchable profile outside the connected tree. When an uncertain edge would mislead, keep it in a note or the import comparison. The full tree draws parent links. Profiles and Cousins include other roles.
-- The starting profile is at `/person/me` if its ID is me. Use `/#tree/cousins/<slug>` for another viewpoint. Use the copy buttons to retain the viewpoint and selected section.
+- Use permanent IDs with lowercase letters, numbers and hyphens. Avoid `all`, `cousins`, `compare` and built-in object names. A unique `slug` defaults to the ID, as in `/person/me`.
+- Give a child `"parents": ["p1", "p2"]` with one ID per known parent. The app derives children and shared-parent siblings. Use `siblings` for siblings whose parents are unknown. The arrays `siblings`, `partners` and `spouses` work both ways. [Add cousins](../prompts/relatives.md).
+- Use `"relations": {"Guardian": ["p3"]}` for other roles. Add the reverse role separately. Only parent links determine ancestry. Describe adoptive, step and other ties in the speaker’s terms.
+- Optional fields include `short`, `aka` (alternate names), `life` (date text), `place`, `branch` (distinct from IDs), `note`, `kin`, `compare` (IDs), `portrait` (filename) and `photos` (filenames). Set the home page’s `description` and `featured` IDs at the top level.
+- `status` defaults to `Family account`. Other values are `Documented`, `Probable`, `Proposed`, `Disputed`, `Lead` and `Tree lead`. A Tree lead stays searchable outside the connected tree. Keep unproved parentage in a note or [comparison](research.md#wikitree-and-familysearch).
 
 ## Sources, biographies and chapters
 
-A source key points to a list containing a label and an optional ordinary HTTP(S) URL. Include the person, document, page or timestamp and date when known. Never put a private URL or access token in the reading copy. A source can be a recollection. Place the relevant keys in `refs`.
-
-Here is a fictional `bio` value. A paragraph is a pair of text and source keys. Add this value only to a person whose sources already exist.
+Each source key maps to a label and optional public URL. Include the creator, document, page or timestamp and date. Cite keys in `refs`. A biography paragraph contains text and a list of source keys.
 
 ```json
 {
-  "work": "In my own words",
-  "intro": ["I remember the kitchen clock.", ["account"]],
-  "sections": [
-    ["The move", ["We carried it upstairs in a tea towel.", ["account"]]]
-  ],
-  "facts": {"First home I remember": "Seattle"},
-  "links": {"My interview": "account"},
-  "topics": ["Seattle"]
+  "bio": {
+    "intro": ["I moved to Seattle in 1991.", ["account"]],
+    "sections": [
+      ["Work", ["I started at the ferry terminal that June.", ["account"]]]
+    ],
+    "facts": {"Occupation": "Deckhand"},
+    "links": {"Interview": "account"},
+    "topics": ["Seattle"]
+  }
 }
 ```
 
-Define any topic in [the Wikipedia dictionary](research.md) first. Omit unused fields. The introduction is required. Each section starts with its heading, then one or more paragraphs. The biography builds a contents list, inline references and backlinks. Headings and section order determine section links. A memorial is a separate `memorial` object containing `year`, `memory` and `links`, which maps source keys to button labels.
+Only `intro` is required. Define [topics](research.md#wikipedia-and-internal-links) before linking them. A memorial takes `year`, `memory` and `links` mapping source keys to button labels.
 
-For shared chapters use a top-level `stories` object keyed by stable story ID. Each entry has a `title`, a `focus` person ID, and `sections` in the same shape as a biography. Optional fields are `date`, `summary`, `people` (other IDs) and `image`. A story paragraph may take a third element, a gallery filename. Full names in prose link automatically when unique. Review the text around namesakes.
+For a [chapter](../prompts/profiles.md), add an entry under `stories` with `title`, `focus` (person ID) and `sections` as above. Optional fields are `date`, `summary`, `people` (IDs) and `image`. Story paragraphs accept a third element, a gallery filename. Unique full names link automatically.
 
 ## Records and geography
 
-List cleared JPG, PNG or WebP files in `gallery` as filename → [caption, source key]. Place the files under `archive/images/`. The first becomes the cover. For a downloadable report put a PDF in `archive/reports/` and list its filename → label under `reports`. Use letters, numbers, underscores and hyphens before the file extension. Confirm permission and strip unwanted metadata first.
+Put cleared JPG, PNG or WebP images under `archive/images/`. Map filenames to [caption, source key] in `gallery`. The first family image becomes the cover. For PDFs use `archive/reports/` and map filenames to labels in `reports`. Use letters, numbers, underscores and hyphens before the extension. Remove private metadata.
 
-Each entry in the top-level `events` array records one observation for one person. For example, this fictional memory uses a city center.
+Add one entry to `events` per dated observation.
 
 ```json
-{"id":"me","year":1991,"date":"About 1991","kind":"Residence","place":"Portland, Oregon","lat":45.52,"lon":-122.68,"note":"I remember the pantry.","memory":true,"refs":["account"]}
+{"id":"me","year":1991,"date":"About 1991","kind":"Residence","place":"Seattle","lat":47.61,"lon":-122.33,"memory":true,"refs":["account"]}
 ```
 
-Use numeric latitude and longitude. Keep an undated or unlocated account in prose. `year` positions a dated record, `until` gives a known end, and `date` preserves the source wording. Use `kind` to distinguish Residence, Visit, Mailing address, Birth, Arrival, Baptism, Death and other events. Set `address` explicitly for a contact listing. Use Region and `"precision":"region"` for an area.
-
-Use `memory` for recollections, `lead` for unverified matches, `evidence` for a more specific label, and `scan` for a gallery filename. A lead stays off the aggregate map until requested. Memories and leads do not draw travel paths. Keep separate observations even if they share a year. The zero-based final segment of `/#globe/me/1991/0` selects a same-year observation in input order.
-
-[Try a move interview](../prompts/17-moves.md) · [Write a biography](../prompts/31-biography.md) · [Leave a handoff](../prompts/35-next-visit.md)
+- Use `year` to position the event, `until` for a known end and `date` for the source wording. Keep undated or unlocated events in prose.
+- Distinguish Residence, Visit, Mailing address, Birth and Baptism in `kind`. Use `address` for a contact listing or `"precision":"region"` for an area.
+- Set `memory` for recollections, `lead` for tentative matches, `evidence` for a label and `scan` for a gallery filename. Memories and leads draw no travel paths. The final number in `/#globe/me/1991/0` selects the same-year observation in input order, starting at zero.
 
 ## Art for the home page and chapters
 
-Follow [Find the landscape that belongs here](../prompts/37-art.md). For each cleared image, add a gallery entry with the credit and a source key as usual. Include an entry in `artworks` to keep it out of the family documents and automatic cover selection. Choose one by filename for `panorama`. For a chapter, use the artwork filename in the story’s `image` field.
-
-These are field placeholders. Supply an actual image, museum link, credit and rights statement only after verification.
+[Find a local work](../prompts/art.md). Merge these fields into the existing dictionaries using the actual credit and catalog URL.
 
 ```json
 {
   "sources": {"painting": ["Artist, title, year · collection and item ID · rights", "https://example.org/object"]},
-  "gallery": {"shore.jpg": ["Artist, Title, year", "painting"]},
-  "artworks": {"shore.jpg": {"alt": "Describe what is visible", "context": "Explain the connection to this chapter or place.", "position": 52}},
+  "gallery": {"shore.jpg": ["Artist, title, year", "painting"]},
+  "artworks": {"shore.jpg": {"alt": "Describe the image", "context": "Explain the family connection", "position": 52}},
   "panorama": "shore.jpg"
 }
 ```
 
-Merge these fields into the existing dictionaries. The optional vertical position is a percentage from 0 to 100, default 50. The full image opens in the zoom viewer. Keep its credit and object link available even when the wide crop hides an edge.
+Listing an image in `artworks` excludes it from family documents and cover selection. Use `panorama` for Home or `image` on a story. Vertical crop position ranges from 0 to 100 and defaults to 50.

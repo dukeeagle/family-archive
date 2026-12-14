@@ -1,4 +1,4 @@
-// Only the local editing server offers questions. A static copy stays read-only.
+// Only the local editor accepts biography entries.
 async function mountInterview() {
   const host = $('#interview')
   const r = await fetch('/interview', { cache: 'no-store' }).catch(() => null)
@@ -9,49 +9,39 @@ async function mountInterview() {
   )
     return
   const { questions, revision } = await r.json()
-  if (!questions.length) return
   const answered = new Set(Object.values(S).map(([s]) => s.split(' · ').at(-1)))
-  const available = questions.filter((q) => !answered.has(q))
-  if (!available.length) return
-  host.innerHTML = `<form><div class="eyebrow">My autobiography</div><h2><label for="memory"></label></h2>
-    <textarea rows="3" maxlength="4000" id="memory" required placeholder="In your own words…" spellcheck="false"></textarea>
-    <div><button class="action">Save to my biography</button><button type="button" class="uline">Another question</button></div>
-    <small role="status">Saved locally with your name. Included in the next site export.</small></form>`
-  let i = 0
-  const input = $('textarea', host),
-    label = $('label', host),
-    next = $('[type=button]', host)
+  host.innerHTML = `<details><summary>Add to my biography</summary>
+    <form>
+      <select aria-label="Writing prompt"><option value="">Write freely</option></select>
+      <textarea rows="3" maxlength="4000" id="memory" aria-label="Biography entry" required spellcheck="false"></textarea>
+      <button class="action">Save</button>
+      <small role="status">Included in the exported site.</small>
+    </form></details>`
+  const input = $('textarea', host)
+  const select = $('select', host)
+  for (const question of questions)
+    if (!answered.has(question)) select.add(new Option(question))
   const status = $('[role=status]', host)
-  label.textContent = available[i]
-  next.onclick = () => {
-    i = (i + 1) % available.length
-    label.textContent = available[i]
-  }
-  input.oninput = () => {
-    next.disabled = !!input.value.trim()
-  }
   $('form', host).onsubmit = async (e) => {
     e.preventDefault()
-    const save = $('.action', host)
-    save.disabled = next.disabled = input.disabled = true
+    const save = $('button', host)
+    save.disabled = select.disabled = input.disabled = true
     try {
       const response = await fetch('/interview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           version: revision,
-          question: available[i],
+          question: select.value,
           answer: input.value,
         }),
       })
       if (response.ok) location.assign(personHref(rootId))
       else status.textContent = await response.text()
     } catch {
-      status.textContent =
-        'Check the local server. Copy your answer before leaving.'
+      status.textContent = 'Save failed. Copy your text before reloading.'
     } finally {
-      save.disabled = input.disabled = false
-      next.disabled = !!input.value.trim()
+      save.disabled = select.disabled = input.disabled = false
     }
   }
 }

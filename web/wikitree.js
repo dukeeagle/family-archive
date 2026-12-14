@@ -157,7 +157,7 @@ function mountSurnameIndex(path = '', route) {
  <div class="wt-count"><span aria-live="polite" id="wt-total"></span><button class="uline" id="wt-reset">Show all</button></div>
  <div class="wt-labels"><span>Name &amp; record links</span><span>Born</span><span>Died</span></div>
  <div id="wt-rows"></div>
- <p class="directory-help">${title} contributors · ${when}. Select a name for family and source links. Check the original record before relying on a date.</p></section>`
+ <p class="directory-help">${title} contributors · ${when}.</p></section>`
   const input = $('#wt-search'),
     group = $('#wt-group'),
     sorting = $('#wt-sort'),

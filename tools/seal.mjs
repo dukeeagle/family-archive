@@ -5,7 +5,7 @@ import { createCipheriv, randomBytes } from 'node:crypto'
 const { files = [], homes = [] } = JSON.parse(
   fs.readFileSync('private/files.json', 'utf8'),
 )
-if (!fs.existsSync('dist/data.js')) throw Error('Run npm run build first.')
+if (!fs.existsSync('dist/data.js')) throw Error('Run bun run build first.')
 const link = 'private/family-link.txt'
 const prefix =
   new URL(process.env.SITE_ORIGIN || 'http://127.0.0.1:49372').origin +
@@ -81,7 +81,7 @@ try {
   console.log(
     'Sealed',
     files.length,
-    'files. Keep private/family-link.txt secret. Use npm run preview without rebuilding.',
+    'files. Keep private/family-link.txt secret. Use bun run preview without rebuilding.',
   )
 } finally {
   fs.rmSync(stage, { recursive: true, force: true })

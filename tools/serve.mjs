@@ -60,7 +60,7 @@ createServer(async (req, res) => {
     req.setEncoding('utf8')
     for await (const part of req) {
       body += part
-      if (body.length > 20000) return fail(413, 'Start with a shorter memory.')
+      if (body.length > 20000) return fail(413, 'Shorten your entry.')
     }
     if (updating) return fail(409, 'A save is already in progress.')
     updating = true
@@ -75,9 +75,9 @@ createServer(async (req, res) => {
       if (fs.existsSync('archive/family.json'))
         return fail(
           409,
-          'Your file already exists. Check archive/family.json and restart npm start.',
+          'Your file already exists. Check archive/family.json then restart the editor.',
         )
-      return fail(400, 'Please enter your name.')
+      return fail(400, 'Check your name and each parent’s details.')
     } finally {
       updating = false
     }

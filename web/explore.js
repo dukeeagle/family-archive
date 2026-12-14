@@ -537,7 +537,6 @@ function cousinsPage() {
     <button id="kin-copy" class="uline">Copy link</button></div>
     <div class="kin-intro"><h2>${esc(familyShortName(from))}’s family</h2><a class="uline" href="${personHref(from.id)}">Full profile ↗</a></div>
     <a class="friend-link action" href="#tree/cousins/compare">Compare a friend</a><div class="kin-list">${groups.join('')}</div>
-    <p class="kin-foot">These are the relatives linked so far. A name opens a profile. “View as” shows that person’s family.</p>
   </div>`
 }
 function mountCousins() {

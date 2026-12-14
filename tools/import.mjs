@@ -1,6 +1,5 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import { pathToFileURL } from 'node:url'
 
 // Convert an explicit selection into a review file. The build never opens private/.
 export function selectRecords(index, matches) {
@@ -50,7 +49,7 @@ export function attachRecords(data, rows) {
     p.leads = record.leads
   }
 }
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (import.meta.main) {
   const read = (name) =>
     JSON.parse(fs.readFileSync('private/' + name + '.json', 'utf8'))
   const rows = selectRecords(read('ancestry'), read('matches'))

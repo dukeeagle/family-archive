@@ -1,4 +1,4 @@
-import test from 'node:test'
+import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import path from 'node:path'
 import fs from 'node:fs'
@@ -40,7 +40,7 @@ test('reject broken citations, invalid locations, unsafe links and ambiguous URL
   ]
   assert.throws(() => prepare(data), /coordinates/)
 })
-test('selected GEDCOM entries stay separate and unconfirmed events stay out of the core tree', (t) => {
+test('selected GEDCOM entries stay separate and unconfirmed events stay out of the core tree', () => {
   const data = one()
   const row = (id, line, parents = []) => ({
     name: id,
@@ -88,12 +88,15 @@ test('selected GEDCOM entries stay separate and unconfirmed events stay out of t
   assert.equal(m.atlas.events[2].lead, true)
   assert.deepEqual(m.directoryIndex.a.relations, {})
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-export-'))
-  t.after(() => fs.rmSync(dir, { recursive: true }))
-  exportFiles(dir, m)
-  assert.doesNotMatch(fs.readFileSync(dir + '/Tree.ged', 'utf8'), /Uncertain/)
-  assert.match(fs.readFileSync(dir + '/Research.ged', 'utf8'), /Uncertain/)
+  try {
+    exportFiles(dir, m)
+    assert.doesNotMatch(fs.readFileSync(dir + '/Tree.ged', 'utf8'), /Uncertain/)
+    assert.match(fs.readFileSync(dir + '/Research.ged', 'utf8'), /Uncertain/)
+  } finally {
+    fs.rmSync(dir, { recursive: true })
+  }
 })
-test('all local guide links resolve and each interview is reachable from the library', () => {
+test('all local guide links resolve and each prompt is in the index', () => {
   const index = fs.readFileSync('prompts/README.md', 'utf8')
   for (const dir of ['.', 'prompts', 'docs'])
     for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.md'))) {

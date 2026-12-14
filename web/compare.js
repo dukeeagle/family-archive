@@ -4,16 +4,15 @@ function friendPage() {
   return `<div class="friend-intro">
     <a class="kin-return" href="#tree/cousins">‹ ${esc(directoryIndex[rootId].name)}’s family</a>
     <div class="kin-intro"><h2>Are we cousins?</h2></div>
-    <p>Compare a friend’s family with ${esc(directoryIndex[rootId].name)}’s tree. Review each possible match before drawing the two lines.</p>
   </div>
   <form class="friend-form" id="friend-form" autocomplete="off">
     <label for="friend-name">Friend’s name</label>
-    <input id="friend-name" required maxlength="120" pattern=".*\\S.*" placeholder="Full name" spellcheck="false">
-    <label for="friend-notes">What do you know about their family?</label>
-    <p id="friend-help">Include names, towns, dates or profile IDs. For a known line, write one generation at a time, starting with a parent.</p>
-    <textarea id="friend-notes" maxlength="6000" spellcheck="false" aria-describedby="friend-help" placeholder="Add a name and any known places.&#10;Parent > Grandparent > Great-grandparent"></textarea>
+    <input id="friend-name" required maxlength="120" pattern=".*\\S.*" spellcheck="false">
+    <label for="friend-notes">Family details</label>
+    <p id="friend-help">Names, towns, dates or profile IDs. Start with a parent.</p>
+    <textarea id="friend-notes" maxlength="6000" spellcheck="false" aria-describedby="friend-help" placeholder="Parent > Grandparent > Great-grandparent"></textarea>
     <div class="friend-controls"><button class="action">Check the archive</button><button class="uline" type="reset">Clear</button><button class="uline" type="button" data-example>Try an example</button></div>
-    <p>${icon('lock')} Your entries stay in this tab. The archive doesn’t save them.</p>
+    <p>${icon('lock')} Entries stay in this tab.</p>
     <small>Searches ${bySlug.size} archive profiles, ${fsById.size} FamilySearch entries and ${wtProfiles.size} WikiTree entries saved here.</small>
   </form>
   <div class="friend-result"></div>`
@@ -156,8 +155,8 @@ function mountFriend() {
     result.innerHTML = `<h3 tabindex="-1">${hits.length ? 'Review possible matches' : 'No matching profile yet'}</h3>
       <p>${
         hits.length
-          ? 'Check the family, dates and places. Choose the person only if the details fit.'
-          : 'That leaves the question open. Try a grandparent’s birth name, a different spelling, or a FamilySearch or WikiTree ID. A town or surname alone cannot establish a relationship.'
+          ? 'Check dates, places and relatives before linking.'
+          : 'Try a birth name, another spelling or a FamilySearch or WikiTree ID.'
       }</p>
       <div data-review></div>
       <div data-plate tabindex="-1"></div>

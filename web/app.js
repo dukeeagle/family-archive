@@ -146,6 +146,7 @@ function cards(group) {
 }
 function home() {
   const start = P[rootId]
+  const intro = description || start.bio?.intro[0] || start.note
   const cover = archivePhotos[0]
   const section = (title, href, content) =>
     content
@@ -154,10 +155,10 @@ function home() {
   const highlights = atlas.events.filter((e) => !e.lead).slice(-6)
   return `<div class="wrap subpage index-page">
  <h1>${esc(archiveTitle)}</h1>
- <p>${esc(description || start.bio?.intro[0] || start.note || 'Start with ' + start.name + ' and follow the links to explore this family.')}</p>
+ ${intro ? `<p>${esc(intro)}</p>` : ''}
  <div class="index-links">${action('tree', 'Family tree')}${action('tree/cousins', 'Cousins')}${action('globe', 'Migration globe', 'globe')}</div>
  ${cover ? `<button class="front-photo" data-img="${cover}"><img alt="" src="img/${cover}"><span>${esc(gallery[cover][0])}</span></button>` : ''}
- <div id="interview"></div><div class="stats"><a href="#people">${bySlug.size} <span>profiles</span></a><a href="#homes/all//all/asc">${atlas.events.length} <span>places & dates</span></a><a href="#stories">${storyKeys.length} <span>stories</span></a><a href="#records">${sourceKeys.length} <span>sources</span></a></div>
+ <div id="interview"></div><div class="stats"><a href="#people">${bySlug.size} <span>${bySlug.size === 1 ? 'profile' : 'profiles'}</span></a><a href="#homes/all//all/asc">${atlas.events.length} <span>places & dates</span></a><a href="#stories">${storyKeys.length} <span>${storyKeys.length === 1 ? 'story' : 'stories'}</span></a><a href="#records">${sourceKeys.length} <span>${sourceKeys.length === 1 ? 'source' : 'sources'}</span></a></div>
  ${section('People', 'people', featured.map(directoryRow).join(''))}
  ${section('Biographies', 'people/biographies', biographies.slice(0, 5).map(biographyRow).join(''))}
  ${section('Places in the record', 'globe', highlights.length ? `<div class="places-rows">${highlights.map((e) => `<a href="${mapHref(e)}"><time>${e.year}</time><span>${esc(eventName(e.id))}</span><span>${esc(e.place)}</span><small>${esc(e.kind)}</small><b>↗</b></a>`).join('')}</div>` : '')}
@@ -196,7 +197,7 @@ function storiesPage() {
     '<section class="wrap subpage"><h1>Family stories</h1>' +
     (storyKeys.length
       ? cards(storyKeys)
-      : '<p>No chapters yet. Start with a memory and the person who told it.</p>') +
+      : '<p>No stories yet.</p>') +
     '</section>'
   )
 }

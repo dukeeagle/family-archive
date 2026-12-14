@@ -1,8 +1,6 @@
 import { attachRecords } from './import.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
-import { pathToFileURL } from 'node:url'
-import { build } from 'esbuild'
 import { prepare } from './model.mjs'
 import { exportFiles } from './exports.mjs'
 
@@ -20,7 +18,7 @@ export async function buildSite(demo = false) {
   const out = demo ? 'demo-dist' : 'dist'
   if (!fs.existsSync(input + '/family.json'))
     throw Error(
-      'Start with npm start or npm run begin. For the separate fictional archive use npm run demo.',
+      'Start with bun run start or bun run begin. For the separate fictional archive use bun run demo.',
     )
   const data = JSON.parse(fs.readFileSync(input + '/family.json', 'utf8'))
   const model = readModel(data, demo)
@@ -53,11 +51,11 @@ export async function buildSite(demo = false) {
         ')\n' +
         "const P=Object.fromEntries(Object.entries(directoryIndex).filter(([,p])=>p.status!=='Tree lead'))\n",
     )
-    await build({
-      entryPoints: ['src/globe.js'],
-      bundle: true,
+    await Bun.build({
+      entrypoints: ['src/globe.js'],
+      outdir: staging,
+      format: 'iife',
       minify: true,
-      outfile: staging + '/globe.js',
     })
     fs.rmSync(out, { recursive: true, force: true })
     fs.renameSync(staging, out)
@@ -74,5 +72,4 @@ export async function buildSite(demo = false) {
     fs.rmSync(staging, { recursive: true, force: true })
   }
 }
-if (import.meta.url === pathToFileURL(process.argv[1]).href)
-  await buildSite(process.argv.includes('--demo'))
+if (import.meta.main) await buildSite(process.argv.includes('--demo'))

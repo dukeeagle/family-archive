@@ -1,75 +1,23 @@
-# The interview library
+# Research prompts
 
-316 questions in 37 guides. Copy the blockquote into your assistant or ask someone one question over tea. Silence is fine. A speaker can skip a question, change their answer or keep it private.
+These are clues from the original archive. Use your own names and places.
 
-**Ten minutes** · [One small scene](01-first-page.md) → [Parents and caregivers](03-parents.md) → [Leave a question for tomorrow](35-next-visit.md)
+> Some were in Iowa. It was like Soljberg
 
-**One evening with a relative** · [Interview the older generation](16-voice.md) → [Read a photograph](21-photograph.md) → [One story, several voices](33-story.md)
+Search [spelling variants](identity.md) by household. The [1894 Des Moines directory, p. 615](https://archive.org/details/1894DesMoinesAndPolkCountyIowaCityDirectory/page/n635/mode/1up) lists Cain and Isaac Sunberg as peddlers at the same address. The [next year’s directory](https://archive.org/details/1895DesMoinesAndPolkCountyIowaCityDirectory/page/n595/mode/1up) lists Isaac under Sumberg.
 
-**A mystery in an old tree** · [Bring in an old tree](30-import.md) → [Two people, one name](20-namesakes.md) → [When accounts disagree](23-conflict.md) → [Keep a useful dead end](34-false-starts.md)
+> harry was running a butcher's union in minneapolis or st paul - dive VERY deep into the labor connection
 
-**A first edition** · [A life in chapters](31-biography.md) → [Add an encyclopedia layer](27-wikipedia.md) → [Who gets to see what](32-boundaries.md) → [A copy for the next person](36-handoff.md)
+Check the [job and the union office](work.md) separately. A [1936 newspaper](https://www.mnhs.org/newspapers/lccn/sn85025570/1936-09-17/ed-1/seq-2) names Harry F. Igel as a meat department manager. A [1966 benefit letter, p. 22](https://storage.googleapis.com/mnhs-finding-aids-public/library/findaids/00995/pdfa/00995-00001-2.pdf#page=22) lists a Harry Igel as a sponsor. The office remains unverified.
 
-Every guide ends with three possible next conversations. The [local app](../README.md) uses these same questions on Home. To add your own, put one question on a Markdown bullet line ending with a question mark. Keep personal answers in your local archive.
+> Another one is John Igel, immigrant from Germany in like the 1850s, fought in the Civil War.
 
-**Find a view of home** · [Draw a home from memory](04-home.md) → [Places on a changing map](18-map.md) → [Find the landscape that belongs here](37-art.md)
+[John’s service records](https://igel-family-archive.lukeigel.chatgpt.site/#story/john) place him in Company G, 2nd Minnesota Volunteer Infantry, from May 1864 to July 1865. The [service dates](service.md) rule out his grandson John, born in 1905. The [immigration date](migration.md) needs its own source.
 
-## A first session
+## Tasks
 
-- [One small scene](01-first-page.md)
-- [Names we answer to](02-names.md)
-- [Parents and caregivers](03-parents.md)
-- [Siblings and the order of things](05-siblings.md)
-- [A reunion from someone else’s seat](06-cousins.md)
+- [Add aunts, uncles and cousins](relatives.md) · [Interview me](interview.md) · [Import a GEDCOM](import.md)
+- [Read a census](household.md) · [Check an obituary](obituaries.md) · [Identify a photograph](photographs.md) · [Verify an online tree](trees.md)
+- [Write a biography or chapter](profiles.md) · [Add Wikipedia links](wikipedia.md) · [Find local art](art.md)
 
-## Everyday life
-
-- [Draw a home from memory](04-home.md)
-- [An ordinary day](07-routine.md)
-- [A recipe with a history](08-food.md)
-- [An object that survived](09-objects.md)
-- [Words that traveled](14-language.md)
-- [A calendar of gatherings](15-gatherings.md)
-
-## Growing up
-
-- [The route to school](10-school.md)
-- [The first shift](11-work.md)
-- [How someone taught me](12-skills.md)
-- [A friend outside the tree](13-friends.md)
-
-## Listening
-
-- [Interview the older generation](16-voice.md)
-- [The day things changed](19-turning-points.md)
-- [Read a photograph](21-photograph.md)
-- [A remembrance](25-memorial.md)
-
-## Journeys
-
-- [A move in three boxes](17-moves.md)
-- [Places on a changing map](18-map.md)
-- [A journey across a border](26-journey.md)
-
-## Research
-
-- [Two people, one name](20-namesakes.md)
-- [A letter and its envelope](22-letters.md)
-- [When accounts disagree](23-conflict.md)
-- [Read a household record](24-household.md)
-- [Add an encyclopedia layer](27-wikipedia.md)
-- [Check a WikiTree candidate](28-wikitree.md)
-- [Follow a FamilySearch citation](29-familysearch.md)
-- [Bring in an old tree](30-import.md)
-- [Keep a useful dead end](34-false-starts.md)
-
-## Writing
-
-- [A life in chapters](31-biography.md)
-- [One story, several voices](33-story.md)
-- [Leave a question for tomorrow](35-next-visit.md)
-
-## Sharing
-
-- [Who gets to see what](32-boundaries.md)
-- [A copy for the next person](36-handoff.md)
+[Recommended sources](../AGENTS.md#where-to-look) · [Citation and import formats](../docs/research.md)

@@ -971,12 +971,6 @@ body.wide-tree {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.kin-foot {
-  color: var(--muted);
-  font-size: 13px;
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
-}
 @media (max-width: 650px) {
   .kin-group {
     display: block;
@@ -1285,44 +1279,36 @@ body.wide-tree {
     font-size: max(16px, 1em) !important;
   }
 }
+.index-page > h1 + .index-links {
+  margin-top: 18px;
+}
+#interview summary {
+  margin: 18px 0;
+  cursor: pointer;
+  color: var(--forest);
+}
 #interview form {
-  margin: 26px 0;
-  padding: 20px;
-  background: #f4f6f1;
-  border-top: 2px solid #3b6354;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
 }
-#interview h2 {
-  font-size: 22px;
-  margin: 10px 0;
-  min-height: 2.6em;
-  text-wrap: pretty;
-}
-#interview textarea {
+#interview textarea,
+#interview select {
+  grid-column: 1 / -1;
+  min-width: 0;
   width: 100%;
   background: white;
   border: 1px solid #c4cfc7;
-  padding: 12px;
+  border-radius: 4px;
+  padding: 10px;
   resize: vertical;
-  font:
-    16px/1.5 DM,
-    sans-serif;
+  font: 16px/1.5 DM, sans-serif;
   color: var(--ink);
 }
-#interview form div {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
 #interview small {
-  display: block;
-  margin-top: 12px;
   color: var(--stone);
-}
-#interview [disabled] {
-  cursor: default;
-  opacity: 0.5;
 }
 .rail-links .uline {
   justify-content: start;

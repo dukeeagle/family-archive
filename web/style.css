@@ -579,7 +579,8 @@ summary::-webkit-details-marker {
   font: 1rem Mono;
   margin-left: 4px;
 }
-details[open] summary:after {
+.refs[open] > summary:after,
+.evidence[open] > summary:after {
   content: '−';
 }
 .refs .icon {
