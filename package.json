@@ -1,0 +1,23 @@
+{
+  "name": "family-archive",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "demo": "node tools/serve.mjs --demo",
+    "begin": "node tools/begin.mjs",
+    "build": "node tools/build.mjs",
+    "seal": "node tools/seal.mjs",
+    "test": "node --test",
+    "preview": "node tools/serve.mjs --preview"
+  },
+  "devDependencies": {
+    "d3-geo": "3.1.2",
+    "esbuild": "0.28.2",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

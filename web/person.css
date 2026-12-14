@@ -1,0 +1,641 @@
+.front-photo > span {
+  display: grid;
+  gap: 1px;
+  background: #0b1512d9;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.35;
+  max-width: calc(100% - 24px);
+}
+.front-photo strong {
+  font-weight: 500;
+}
+.front-photo small {
+  font-size: 12px;
+  color: #f1f3ef;
+}
+.front-photo:hover strong,
+.front-photo:focus-visible strong,
+.profile h2 a:hover,
+.namesakes a:hover b,
+.person-breadcrumb :is(a, button):hover,
+.portrait a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.person-breadcrumb,
+.person-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.person-breadcrumb {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+  color: var(--forest);
+  font-size: 14px;
+}
+.person-breadcrumb button,
+.person-breadcrumb a {
+  padding: 8px 0;
+}
+.person-breadcrumb button {
+  min-width: 72px;
+  text-align: right;
+  font-size: 13px;
+}
+.person-page,
+.personrow {
+  overflow-wrap: anywhere;
+}
+.person-page .person-intro h1 {
+  font-size: clamp(30px, 3vw, 36px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.person-meta {
+  margin-top: 7px;
+  font-size: 15px;
+}
+.person-ident {
+  font-size: 13px;
+  color: var(--stone);
+  margin-top: 3px;
+}
+.person-ident::first-letter {
+  text-transform: uppercase;
+}
+.person-bio p {
+  margin: 12px 0 0;
+  line-height: 1.52;
+}
+.person-page .aliases,
+.route-note,
+.tree-reading p {
+  font-size: 14px;
+  color: var(--stone);
+}
+.person-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 15px 0 0;
+}
+.person-actions:empty {
+  display: none;
+}
+.person-actions .action {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.person-actions .action:not(:first-child) {
+  border: 1px solid var(--line);
+  background: var(--wash);
+  color: var(--ink);
+}
+.portrait {
+  margin: 0;
+}
+.portrait button {
+  position: relative;
+  width: 100%;
+  display: block;
+  background: var(--wash);
+  cursor: zoom-in;
+}
+.portrait img {
+  width: 100%;
+  max-height: 345px;
+  object-fit: contain;
+  display: block;
+}
+.portrait svg {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  color: var(--ink);
+  background: #fffffff0;
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  padding: 5px;
+}
+.portrait figcaption {
+  text-wrap: balance;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--stone);
+  margin: 7px 0 0;
+}
+.person-sections > section,
+.tree-reading,
+.namesakes {
+  margin-top: 27px;
+}
+.person-sections > section > h2,
+.person-heading h2,
+.namesakes h2 {
+  font-size: 22px;
+  margin-bottom: 9px;
+}
+.person-heading .uline {
+  margin-bottom: 9px;
+  font-size: 13px;
+}
+.namesakes {
+  padding: 13px 15px;
+  background: var(--wash);
+  border-left: 2px solid #91a699;
+}
+.namesakes h2 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+.namesakes a,
+.relatives > div {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 14px;
+  align-items: baseline;
+}
+.namesakes a {
+  grid-template-columns: 183px minmax(0, 1fr);
+  padding: 4px 0;
+}
+.namesakes b {
+  font-weight: 500;
+  color: var(--forest);
+}
+.namesakes span,
+.relatives dt,
+.descent span {
+  color: var(--stone);
+  font-size: 13px;
+}
+.relatives {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.relatives > div {
+  border-top: 1px solid var(--line);
+}
+.relatives dd {
+  margin: 0;
+}
+.person-page .uline {
+  display: inline;
+  padding: 0;
+  white-space: normal;
+  line-height: 1.5;
+}
+.person-page .gallery {
+  margin-top: 12px;
+  gap: 16px;
+}
+.tree-reading {
+  font-size: 14px;
+}
+.tree-reading summary {
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--forest);
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+}
+.tree-reading p {
+  margin: 10px 0;
+}
+.person-stories {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.person-sources .sources {
+  font-size: 14px;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.people-page .filters {
+  margin: 16px 0;
+}
+.personrow {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 115px;
+}
+.personrow .badge {
+  white-space: normal;
+  max-width: 100%;
+}
+@media (min-width: 801px) and (max-width: 1039px) {
+  .bar .actions button span {
+    display: none;
+  }
+  .bar nav {
+    gap: 10px;
+  }
+  .bar nav a {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 620px) {
+  .person-actions .action {
+    padding: 6px 8px;
+  }
+  .person-page .person-intro h1 {
+    font-size: 30px;
+  }
+  .relatives > div {
+    grid-template-columns: minmax(0, 26%) minmax(0, 1fr);
+  }
+  .namesakes a {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .person-sections > section,
+  .tree-reading,
+  .namesakes {
+    margin-top: 22px;
+  }
+  .front-photo > span {
+    font-size: 13px;
+    right: 8px;
+    bottom: 8px;
+  }
+  .front-photo small {
+    font-size: 11px;
+  }
+  .person-breadcrumb {
+    margin: -8px 0 16px;
+  }
+}
+@media (max-width: 570px) {
+  .personrow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .personrow .badge {
+    max-width: 97px;
+  }
+}
+@media (min-width: 1040px) {
+  header .bar {
+    overflow-y: auto;
+  }
+}
+.tree-reading dd small {
+  display: block;
+  color: var(--stone);
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+.directory-help {
+  font-size: 14px;
+  margin: 8px 0;
+  color: var(--stone);
+}
+
+/* Keep the guestbook and the original notice next to the family memory. */
+.tribute-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.tribute-links a,
+.memorial-entry a,
+.family-memorials a {
+  color: var(--wiki);
+  padding: 6px 0;
+  text-decoration: none;
+  border: none;
+}
+.tribute-links a:hover,
+.memorial-entry a:hover,
+.family-memorials a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.person-bio .remembrance {
+  margin-top: 18px;
+  padding: 2px 0 0 15px;
+  border-left: 2px solid #91a798;
+}
+.person-bio .remembrance p {
+  margin: 0;
+  font: 18px/1.42 var(--ser);
+  color: var(--ink);
+}
+.remembrance .tribute-links a:first-child {
+  font-weight: 700;
+}
+.memorial-entry,
+.family-memorials > div:not(.person-heading) {
+  display: grid;
+  grid-template-columns: minmax(155px, 30%) 1fr;
+  gap: 20px;
+  padding: 16px 0 11px;
+  border-top: 1px solid var(--line);
+}
+.memorial-entry h2,
+.memorial-entry h2 .uline {
+  font: 400 19px/1.24 var(--ser);
+  display: inline;
+  color: var(--wiki);
+  letter-spacing: -0.018em;
+  padding: 0;
+}
+.memorial-entry small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.memorial-entry p {
+  font-size: 15px;
+  line-height: 1.48;
+  color: var(--ink);
+  margin: 0;
+}
+.family-memorials > div:not(.person-heading) {
+  padding: 5px 0;
+  align-items: baseline;
+  font-size: 14px;
+}
+.family-memorials .tribute-links {
+  margin: 0;
+}
+.family-memorials a.uline {
+  font-size: 14px;
+  line-height: 1.42;
+}
+.memorial-index .sectiontitle,
+.people-page .sectiontitle {
+  margin-bottom: 14px;
+}
+@media (min-width: 801px) and (max-width: 960px) {
+  .bar nav {
+    gap: 10px;
+  }
+  .bar nav a {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .bar .actions span {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .memorial-entry,
+  .family-memorials > div:not(.person-heading) {
+    display: block;
+    padding: 14px 0 10px;
+  }
+  .memorial-entry p {
+    margin-top: 8px;
+  }
+  .memorial-entry small {
+    margin-top: 2px;
+  }
+  .tribute-links {
+    font-size: 14px;
+    gap: 0 18px;
+  }
+  .tribute-links a {
+    padding: 8px 0;
+  }
+  .family-memorials > div:not(.person-heading) {
+    padding: 9px 0 3px;
+  }
+  .family-memorials a.uline {
+    font-weight: 700;
+    font-size: 15px;
+  }
+  header.open nav {
+    max-height: calc(100dvh - 52px);
+    overflow: auto;
+  }
+}
+
+.people-refs,
+.wt-count,
+.wt-tools {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.people-refs {
+  font-size: 14px;
+}
+.wt-page .sectiontitle {
+  margin-bottom: 12px;
+}
+.wt-page a,
+.wt-match a,
+.wt-row button {
+  color: var(--wiki);
+}
+.wt-page a:hover,
+.wt-row button:hover,
+.wt-match a:hover {
+  text-decoration: underline;
+}
+.wt-tools {
+  margin: 18px 0 10px;
+}
+.wt-tools select,
+.wt-tools input {
+  min-width: 0;
+  font-size: 15px;
+}
+.wt-tools .field {
+  flex: 1;
+  max-width: none;
+  min-width: 0;
+}
+.wt-count {
+  justify-content: space-between;
+  min-height: 40px;
+  color: var(--stone);
+  font-size: 14px;
+}
+.wt-labels,
+.wt-row {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1fr;
+  column-gap: 25px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  padding: 12px 0;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+.wt-labels {
+  font-size: 13px;
+  color: var(--stone);
+  padding: 8px 0;
+  border-bottom-color: var(--forest);
+}
+.wt-row button {
+  display: block;
+  text-align: left;
+  padding: 0;
+  line-height: 1.35;
+  font-size: 16px;
+  font-weight: 600;
+}
+.wt-row button::before {
+  content: '›';
+  display: inline-block;
+  margin-right: 7px;
+  color: var(--stone);
+  font: 18px/1 sans-serif;
+}
+.wt-row button[aria-expanded='true']::before {
+  transform: rotate(90deg);
+}
+.wt-row small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--stone);
+}
+.wt-row .uline {
+  font-size: inherit;
+}
+.wt-match a {
+  font-size: 14px;
+}
+.wt-place i {
+  display: none;
+}
+.wt-details {
+  grid-column: 1/-1;
+}
+.wt-more {
+  margin-top: 12px;
+  background: var(--wash);
+  padding: 12px 16px;
+  line-height: 1.7;
+}
+.wt-more b {
+  margin-right: 5px;
+  font-weight: 600;
+}
+.wt-tools select {
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .wt-tools {
+    display: grid;
+    grid-template-columns: 1.32fr 1fr;
+    gap: 10px;
+  }
+  .wt-tools .field {
+    grid-column: 1/-1;
+  }
+  .wt-tools select {
+    padding: 10px 24px 10px 8px;
+    background-position: right 5px center;
+    max-width: 100%;
+  }
+  .wt-row {
+    display: block;
+    padding: 15px 0;
+  }
+  .wt-labels {
+    display: none;
+  }
+  .wt-count {
+    border-bottom: 1px solid var(--line);
+  }
+  .wt-place {
+    display: grid;
+    grid-template-columns: 126px 1fr;
+    gap: 10px;
+    margin-top: 8px;
+    align-items: baseline;
+  }
+  .wt-place i {
+    display: inline;
+    font-style: normal;
+    color: var(--stone);
+  }
+  .wt-place small {
+    font-size: 14px;
+    margin: 0;
+  }
+  .wt-blank {
+    display: none;
+  }
+  .wt-row button {
+    padding: 4px 0;
+    min-height: 32px;
+  }
+  .wt-row > div:first-child small {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .wt-more {
+    padding: 10px 12px;
+  }
+  .wt-more b {
+    display: block;
+  }
+  .wt-count button {
+    min-height: 36px;
+  }
+}
+@media (max-width: 380px) {
+  .wt-tools {
+    grid-template-columns: 1fr;
+  }
+  .people-refs {
+    gap: 10px;
+    font-size: 13px;
+  }
+}
+@media (any-pointer: coarse) {
+  .wt-tools input,
+  .wt-tools select {
+    font-size: 16px;
+  }
+}
+.fs-note h2 a {
+  font: inherit;
+}
+.fs-note p,
+.fs-start {
+  line-height: 1.55;
+}
+.fs-start a {
+  color: var(--wiki);
+}
+.fs-start a:hover {
+  text-decoration: underline;
+}
+.wt-more p {
+  margin: 6px 0;
+}
+@media (max-width: 620px) {
+  .people-page .sectiontitle {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .people-refs {
+    flex-wrap: wrap;
+  }
+  .wt-page .sectiontitle h1 {
+    font-size: clamp(1.8rem, 7.4vw, 2.7rem);
+  }
+  .wt-page .sectiontitle > a {
+    white-space: nowrap;
+  }
+}

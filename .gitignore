@@ -1,0 +1,12 @@
+/archive/
+/private/
+/dist/
+/demo-dist/
+/node_modules/
+/.env*
+*.log
+.DS_Store
+__pycache__/
+*.ged
+*.bin
+/.build-*/

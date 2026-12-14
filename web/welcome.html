@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Start a family archive</title>
+  <link rel="icon" href="/oak.svg" />
+  <style>
+    @font-face {
+      font-family: Book;
+      src: url(fonts/serif.woff);
+    }
+    @font-face {
+      font-family: Book;
+      src: url(fonts/italic.woff);
+      font-style: italic;
+    }
+    @font-face {
+      font-family: Text;
+      src: url(fonts/sans.woff);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f8f6ef;
+      color: #183b32;
+      font:
+        16px/1.5 Text,
+        sans-serif;
+    }
+    main {
+      width: min(90%, 690px);
+      margin: clamp(30px, 8vh, 100px) auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.15em;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    header:after {
+      content: '';
+      flex: 1;
+      border-top: 1px solid #bfc5b7;
+    }
+    h1 {
+      font:
+        normal clamp(48px, 8vw, 80px)/1.02 Book,
+        serif;
+      letter-spacing: -0.055em;
+      margin: 36px 0 16px;
+    }
+    em {
+      color: #986039;
+    }
+    p,
+    small {
+      color: #54615b;
+    }
+    p {
+      margin: 0 0 28px;
+      max-width: 52ch;
+    }
+    form {
+      display: grid;
+      gap: 20px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+    }
+    input,
+    textarea {
+      display: block;
+      width: 100%;
+      margin-top: 7px;
+      border: 1px solid #cccabc;
+      border-radius: 5px;
+      padding: 12px;
+      color: inherit;
+      background: #fffef9;
+      font:
+        16px/1.45 Text,
+        sans-serif;
+    }
+    textarea {
+      resize: vertical;
+    }
+    input:focus,
+    textarea:focus {
+      outline: 2px solid #75967a;
+    }
+    .row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .row label {
+      flex: 1 1 190px;
+    }
+    button {
+      background: #204a3e;
+      color: white;
+      cursor: pointer;
+      border: 0;
+      border-radius: 5px;
+      padding: 13px 24px;
+      font: inherit;
+      justify-self: start;
+    }
+    button:hover {
+      background: #2c6151;
+    }
+    small {
+      display: block;
+      line-height: 1.6;
+    }
+    #status {
+      color: #8a3716;
+    }
+  </style>
+  <main>
+    <header><img src="oak.svg" alt="" width="37" />Family archive</header>
+    <h1>Begin with <em>your name.</em></h1>
+    <p>
+      One person is enough to start a tree. Add the people you remember, and
+      leave the rest for another day.
+    </p>
+    <form autocomplete="off">
+      <label
+        >My name is<input
+          id="name"
+          required
+          placeholder="Your name, or paste a sentence"
+          maxlength="480"
+          spellcheck="false"
+      /></label>
+      <small id="hint"
+        >Try “My name is …, my parents are … and …” to fill in the names
+        below.</small
+      >
+      <div class="row">
+        <label
+          >Parent <small style="display: inline"> · optional</small
+          ><input name="parent" maxlength="160" spellcheck="false"
+        /></label>
+        <label
+          >Parent <small style="display: inline"> · optional</small
+          ><input name="parent" maxlength="160" spellcheck="false"
+        /></label>
+      </div>
+      <label
+        >What’s one thing you remember about home?
+        <small style="display: inline"> · optional</small>
+        <textarea
+          name="memory"
+          rows="3"
+          maxlength="3500"
+          spellcheck="false"
+          placeholder="I can still hear…"
+        ></textarea>
+      </label>
+      <button>Create my tree &nbsp; →</button>
+      <small
+        >Saved on this computer in <code>archive/family.json</code>. Nothing is
+        published.<br />For more parents or a longer story, continue with your
+        assistant in this folder.</small
+      >
+      <div id="status" role="status"></div>
+    </form>
+  </main>
+  <script>
+    const field = document.querySelector('#name')
+    const parents = document.querySelectorAll('[name=parent]')
+    function readSentence() {
+      const match = field.value
+        .trim()
+        .match(
+          /^my name is\s+([^,.;!?]+?)(?:[,.]\s*|\s+and\s+)my parents are\s+([^,.;!?]+?)\s+(?:and|&)\s+([^,.;!?]+?)[.!]?$/i,
+        )
+      if (!match || parents[0].value || parents[1].value) return
+      field.value = match[1].trim()
+      parents[0].value = match[2].trim()
+      parents[1].value = match[3].trim()
+      document.querySelector('#hint').textContent =
+        'Check these three names before you save.'
+    }
+    field.addEventListener('blur', readSentence)
+    field.addEventListener('paste', () => setTimeout(readSentence, 0))
+    document.querySelector('form').onsubmit = async (event) => {
+      event.preventDefault()
+      if (/^my name is /i.test(field.value)) {
+        readSentence()
+        if (/^my name is /i.test(field.value)) {
+          document.getElementById('status').textContent =
+            'Please put just your name in the first field and check each parent below.'
+          return
+        }
+      }
+      const data = new FormData(event.target)
+      const button = document.querySelector('button')
+      button.disabled = true
+      try {
+        const result = await fetch('/begin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.querySelector('#name').value,
+            parents: data.getAll('parent'),
+            memory: data.get('memory'),
+          }),
+        })
+        if (result.ok) {
+          history.replaceState(null, '', '/#tree')
+          location.reload()
+        } else
+          document.querySelector('#status').textContent = await result.text()
+      } catch {
+        document.querySelector('#status').textContent =
+          'Check that npm start is still running.'
+      } finally {
+        button.disabled = false
+      }
+    }
+  </script>
+</html>

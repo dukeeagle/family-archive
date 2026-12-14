@@ -1,0 +1,547 @@
+.hero-links {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 32px;
+}
+.hero-links a:last-child {
+  color: #fffcf3;
+  background: #142a25aa;
+  border: 1px solid #fff8dc88;
+}
+.hero-links a:last-child:hover {
+  background: #162e29;
+}
+@media (min-width: 801px) and (max-width: 1190px) {
+  .bar,
+  .footwrap {
+    display: flex;
+    justify-content: space-between;
+  }
+  .bar nav,
+  .footwrap nav {
+    gap: 20px;
+  }
+}
+@media (max-width: 570px) {
+  .hero-links {
+    gap: 8px;
+  }
+  .hero .hero-links .action {
+    padding: 13px 14px;
+    gap: 7px;
+    font-size: 14px;
+  }
+}
+.map-heading {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--pad) 18px;
+}
+.map-heading select {
+  font:
+    16px DM,
+    sans-serif;
+  padding: 6px 8px;
+  border: 1px solid #bfc9c4;
+  border-radius: 4px;
+  background: white;
+  width: 264px;
+  min-width: 0;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.atlas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 306px;
+  border-block: 1px solid var(--line);
+  height: clamp(556px, calc(100svh - 215px), 632px);
+}
+.ocean {
+  background: #fbfcfa;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  color: var(--ink);
+  border-right: 1px solid var(--line);
+}
+.earth {
+  min-height: 0;
+  position: relative;
+}
+.earth canvas {
+  touch-action: none;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+.earth canvas:active {
+  cursor: grabbing;
+}
+.maplabel {
+  font:
+    600 13px DM,
+    sans-serif;
+  position: absolute;
+  transform: translateX(-50%);
+  color: #192920;
+  border-radius: 3px;
+  text-align: center;
+  max-width: 170px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 9px;
+  background: white;
+  border: 1px solid #adbdb8;
+  box-shadow: 0 1px 3px #21362f16;
+  pointer-events: none;
+}
+.earthtools {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  border: 1px solid #c8d1cd;
+  border-radius: 5px;
+  background: #ffffffef;
+  overflow: hidden;
+}
+.earthtools button,
+.timebar button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+}
+.earthtools button + button {
+  border-top: 1px solid #c8d1cd;
+}
+.earthtools button:hover,
+.timebar button:hover {
+  background: var(--wash);
+}
+.legend {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 20px);
+  inset: 9px auto auto 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  font:
+    13px DM,
+    sans-serif;
+  pointer-events: none;
+  color: var(--stone);
+  background: #fbfcfae8;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+.legend span:before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--dot);
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.timebox {
+  padding: 13px 5% 16px;
+  border-top: 1px solid var(--line);
+  background: white;
+  min-width: 0;
+}
+.timebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.timebar output {
+  font: clamp(42px, 4.3vw, 72px)/1 var(--ser);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.04em;
+  min-width: 2.1em;
+}
+#stamp {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.89rem;
+  color: var(--stone);
+  margin-left: 10px;
+}
+.timebar button {
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font: 28px/1 Arial;
+}
+.timebar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.timebar #play {
+  background: var(--forest);
+  color: white;
+  font: bold 16px DM;
+}
+.rail {
+  height: 45px;
+  position: relative;
+}
+.rail input {
+  position: absolute;
+  bottom: -13px;
+  left: 0;
+  height: 29px;
+  appearance: none;
+  margin: 0;
+  width: 100%;
+  cursor: ew-resize;
+  outline-offset: 1px;
+}
+.rail:after {
+  content: '';
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  position: absolute;
+  background: linear-gradient(
+    90deg,
+    var(--forest) var(--through),
+    #c6d1cb var(--through)
+  );
+  pointer-events: none;
+}
+.rail input::-webkit-slider-thumb {
+  appearance: none;
+  height: 17px;
+  width: 17px;
+  border-radius: 50%;
+  background: var(--forest);
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--forest);
+}
+.rail input::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  background: var(--forest);
+  border-radius: 50%;
+}
+.bars {
+  inset: 9px 0 5px;
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  pointer-events: none;
+}
+.bars i {
+  background: #90aaa0;
+  flex: 1;
+}
+.years {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 12px Mono;
+  padding-top: 12px;
+}
+.ledger {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: white;
+}
+.ledger .eventtabs {
+  display: flex;
+  gap: 18px;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.ledger .eventtabs button {
+  font-size: 14px;
+  padding: 10px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--stone);
+}
+.ledger .eventtabs [aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+#evidence {
+  height: clamp(236px, 30vh, 340px);
+  overflow: auto;
+  padding: 23px 3px 18px 0;
+  scrollbar-width: thin;
+}
+#evidence h2 {
+  font-size: clamp(29px, 2.27vw, 38px);
+  margin: 12px 0 6px;
+  text-wrap: pretty;
+}
+#evidence p {
+  font-size: 15px;
+  margin: 10px 0 6px;
+}
+#evidence .refs {
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+#evidence .sources {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.detailname,
+.detailtop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.detailtop {
+  font: 11px/1.4 Mono;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.detailname {
+  font-size: 14px;
+}
+.detailname .uline {
+  font-size: inherit;
+}
+.ledgerlist {
+  position: relative;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+.ledgerlist button {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  text-align: left;
+  align-items: baseline;
+  width: 100%;
+  padding: 13px clamp(22px, 2.4vw, 44px);
+  border-bottom: 1px solid #dedfd5;
+  font-size: 15px;
+}
+.ledgerlist button:hover {
+  background: var(--wash);
+}
+.ledgerlist button[aria-current='true'] {
+  background: #ebeada;
+  box-shadow: inset 4px 0 #aa653d;
+}
+.ledgerlist button:focus-visible {
+  outline-offset: -4px;
+}
+.ledgerlist small {
+  display: block;
+  font-size: 13px;
+  color: var(--stone);
+  margin-top: 2px;
+}
+.ledgerlist time {
+  font: 13px Mono;
+  color: var(--muted);
+}
+.mapkey {
+  padding: 18px 5%;
+  font-size: 14px;
+  color: var(--stone);
+  border-bottom: 1px solid var(--line);
+}
+.mapkey p {
+  max-width: 760px;
+  margin: 0.5rem 0;
+}
+.mapkey a {
+  text-decoration: underline;
+}
+.mapkey label {
+  display: block;
+  margin-top: 10px;
+  cursor: pointer;
+}
+summary {
+  cursor: pointer;
+}
+.maplink {
+  display: block;
+  margin-top: 18px;
+  width: fit-content;
+  font-weight: 600;
+  border-bottom: 1px solid;
+}
+@media (max-width: 800px) {
+  .atlas {
+    display: block;
+    height: auto;
+  }
+  .ocean {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .legend {
+    font-size: 11px;
+    gap: 14px;
+    top: 12px;
+  }
+  .timebox {
+    padding: 10px 5% 14px;
+  }
+  .earthtools {
+    right: 11px;
+    bottom: 4px;
+  }
+  .earthtools button {
+    width: 34px;
+    height: 36px;
+  }
+  .timebar {
+    gap: 6px;
+  }
+  .timebar button {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+  }
+  #stamp {
+    font-size: 12px;
+    margin: 0;
+    white-space: normal;
+    max-height: 39px;
+  }
+  .rail {
+    height: 39px;
+  }
+  .years {
+    font-size: 11px;
+  }
+  .ledgerhead {
+    padding: 20px 5% 0;
+  }
+
+  .ledgerlist {
+    height: 315px;
+  }
+  #evidence {
+    height: 239px;
+    padding-top: 18px;
+  }
+  .ledgerlist button {
+    padding: 12px 5%;
+  }
+}
+@media (max-width: 380px) {
+  .hero .hero-links .action {
+    padding: 12px 9px;
+  }
+  .hero-links .icon {
+    display: none;
+  }
+}
+
+.earthtools button:focus-visible {
+  outline-offset: -3px;
+}
+.ledger .eventtabs button {
+  font-weight: 600;
+}
+.ledger .eventtabs button[aria-pressed='false'] {
+  font-weight: 400;
+}
+.ledgerhead {
+  min-width: 0;
+}
+.ledgerlist {
+  min-width: 0;
+}
+.detailtop span {
+  font-size: 11px;
+}
+@media (max-width: 1039px) {
+  .map-heading {
+    padding-top: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .map-heading {
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .map-heading h1 {
+    font-size: 22px;
+  }
+  .map-heading select {
+    flex: 1;
+    min-width: 122px;
+  }
+}
+article a.wikilink {
+  display: inline;
+  color: inherit;
+  border-bottom: 1px dotted #827456;
+}
+.wikilink:after {
+  content: 'W';
+  font: 10px Georgia;
+  vertical-align: super;
+  color: #805126;
+  margin-left: 2px;
+}
+.wiki-panel {
+  position: fixed;
+  z-index: 12;
+  box-shadow: 0 10px 36px #13241c30;
+  background: var(--paper);
+  padding: 16px 19px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  max-height: 86vh;
+  overflow: auto;
+}
+.wiki-panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 7px;
+  font-weight: 700;
+  color: var(--ink);
+  background: transparent;
+}
+.wiki-panel header button {
+  font-size: 22px;
+}
+.wiki-panel p {
+  font-size: 14px;
+  line-height: 1.5;
+  max-height: 205px;
+  overflow: auto;
+  margin: 10px 0;
+}
+.wiki-panel .readwiki {
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: underline;
+}
+.wiki-panel iframe {
+  width: 100%;
+  height: min(60vh, 480px);
+  border: 0;
+}
+@media (min-width: 801px) {
+  .morestories .stories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

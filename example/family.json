@@ -1,0 +1,63 @@
+{
+  "title": "The Paperboat family",
+  "description": "A fictional family archive. Rowan’s aunt kept a card that might explain why everyone called the kitchen clock the ferry.",
+  "root": "rowan",
+  "people": {
+    "rowan": {
+      "name": "Rowan Paperboat",
+      "short": "Rowan",
+      "parents": ["kit", "fern"],
+      "refs": ["interview"],
+      "bio": {
+        "work": "In my own words",
+        "intro": ["We called our kitchen clock the ferry. At six my mother, Kit Paperboat, would turn to it and say, “It’s leaving without us.”", ["interview"]],
+        "facts": {"First home I remember": "Seattle"},
+        "topics": ["Seattle", "Puget Sound"],
+        "sections": [
+          ["The kitchen", ["I could see Puget Sound from the landing if I stood on the second stair. We lived in Seattle then.", ["interview"]]],
+          ["After the move", ["In Portland the clock hung above the pantry. I remember it running fast. My cousin Robin Reed says it never worked at all.", ["interview", "call"]]]
+        ]
+      }
+    },
+    "kit": {"name":"Kit Paperboat", "parents":["mae"], "branch":"Paperboat", "aka":["K. Paperboat"], "refs":["interview"]},
+    "fern": {"name":"Fern Vale", "branch":"Vale", "refs":["interview"]},
+    "mae": {
+      "name":"Mae Paperboat", "branch":"Paperboat", "life":"1921–2003", "refs":["interview","card"],
+      "memorial":{"year":2003,"memory":"Mae put a pencil mark on the door frame each time a grandchild grew taller than she was.","links":{"interview":"Rowan’s account"}},
+      "photos":["postcard.png"]
+    },
+    "hazel": {"name":"Hazel Reed","parents":["mae"],"branch":"Paperboat","refs":["call"]},
+    "robin": {"name":"Robin Reed","parents":["hazel"],"branch":"Paperboat","refs":["call"]}
+  },
+  "sources": {
+    "interview":["Fictional interview with Rowan · part one, 03:10"],
+    "call":["Fictional telephone conversation with Robin · notebook, page 4"],
+    "card":["Invented postcard addressed to Mae · envelope 2"]
+  },
+  "gallery": {"postcard.png":["Fictional postcard · July 1956","card"]},
+  "events": [
+    {"id":"mae","year":1956,"date":"July 1956","kind":"Mailing address","place":"Seattle, Washington","lat":47.606,"lon":-122.332,"note":"The postcard names a city. It cannot establish a residence.","scan":"postcard.png","refs":["card"],"address":true},
+    {"id":"rowan","year":1983,"kind":"Residence","place":"Seattle, Washington","lat":47.606,"lon":-122.332,"note":"The house with a view of Puget Sound.","memory":true,"refs":["interview"]},
+    {"id":"rowan","year":1991,"kind":"Residence","place":"Portland, Oregon","lat":45.52,"lon":-122.68,"note":"Rowan recalls the kitchen but is unsure of the year.","memory":true,"refs":["interview"]},
+    {"id":"mae","year":1991,"kind":"Visit","place":"Portland, Oregon","lat":45.52,"lon":-122.68,"note":"Robin thinks Mae brought the clock that summer.","lead":true,"refs":["call"]}
+  ],
+  "topics": {
+    "Seattle":["Seattle","A city in Washington on the eastern side of Puget Sound."],
+    "Puget Sound":["Puget Sound","An inlet of the Pacific Ocean in Washington."],
+    "Portland":["Portland, Oregon","A city in Oregon on the Willamette River."]
+  },
+  "stories": {
+    "the-ferry": {
+      "title":"The clock that missed the boat",
+      "focus":"rowan",
+      "people":["mae","robin"],
+      "date":"1956–1991",
+      "image":"postcard.png",
+      "summary":"One postcard, two memories and a clock that may never have run.",
+      "sections":[
+        ["The postcard",["The card addressed to Mae Paperboat in Seattle reads, “Set the kitchen clock by the ferry.” It has no signature.",["card"],"postcard.png"]],
+        ["Two versions",["Rowan Paperboat remembers resetting the hands in Portland. Robin Reed remembers a bare nail where the minute hand should have been.",["interview","call"]],["The card does not say who owned the clock.",["card"]]]
+      ]
+    }
+  }
+}
